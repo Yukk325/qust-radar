@@ -7,38 +7,33 @@ permissions:
   contents: read
 
 jobs:
-  curl-ua:
+  head-to-head:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: "Same host: default UA, project UA, default UA again"
+      - name: curl then node fetch then node https then curl
         run: |
-          echo "== 1 default UA"
-          curl -4 -sS -o /tmp/a.html -w 'http=%{http_code} size=%{size_download} ip=%{remote_ip} time=%{time_total}\n' --max-time 15 https://student.qust.edu.cn/tzgg.htm || echo "FAILED $?"
-          sleep 2
-          echo "== 2 project UA"
-          curl -4 -sS -A 'QUST-Opportunity-Radar/1.0 (public notices; bounded requests)' -o /tmp/b.html -w 'http=%{http_code} size=%{size_download} ip=%{remote_ip} time=%{time_total}\n' --max-time 15 https://student.qust.edu.cn/tzgg.htm || echo "FAILED $?"
-          sleep 2
-          echo "== 3 default UA again"
-          curl -4 -sS -o /tmp/c.html -w 'http=%{http_code} size=%{size_download} ip=%{remote_ip} time=%{time_total}\n' --max-time 15 https://student.qust.edu.cn/tzgg.htm || echo "FAILED $?"
-          for f in /tmp/a.html /tmp/b.html /tmp/c.html; do echo "== $f"; head -c 200 "$f" 2>/dev/null; echo; done
+          echo "== curl1"
+          curl -4 -sS -o /dev/null -w 'curl1 http=%{http_code} time=%{time_total}\n' --max-time 12 https://student.qust.edu.cn/tzgg.htm || echo curl1-fail
+          echo "== node fetch"
+          node -e "fetch('https://student.qust.edu.cn/tzgg.htm',{signal:AbortSignal.timeout(12000),headers:{'User-Agent':'QUST-Opportunity-Radar/1.0'}}).then(r=>console.log('fetch status',r.status)).catch(e=>console.log('fetch ERR',e.message,e.cause?.code))"
+          echo "== node https"
+          node -e "
+          const https=require('node:https');
+          const req=https.get({hostname:'student.qust.edu.cn',path:'/tzgg.htm',family:4,timeout:12000,headers:{'User-Agent':'QUST-Opportunity-Radar/1.0'}},res=>{console.log('https status',res.statusCode);res.resume();res.on('end',()=>process.exit(0))});
+          req.on('timeout',()=>{console.log('https timeout');req.destroy()});
+          req.on('error',e=>console.log('https ERR',e.code||e.message));
+          "
+          echo "== curl2"
+          curl -4 -sS -o /dev/null -w 'curl2 http=%{http_code} time=%{time_total}\n' --max-time 12 https://student.qust.edu.cn/tzgg.htm || echo curl2-fail
 
-  node-v4:
+  node-retry:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Node default vs ipv4first vs custom UA
+      - name: Node retries with identity encoding
         run: |
-          node -e "
-          (async()=>{
-            const custom={'User-Agent':'QUST-Opportunity-Radar/1.0 (public notices; bounded requests)'};
-            try{const r=await fetch('https://student.qust.edu.cn/tzgg.htm',{signal:AbortSignal.timeout(15000)});console.log('default UA',r.status)}catch(e){console.log('default UA ERR',e.message,e.cause?.code)}
-            try{const r=await fetch('https://jw.qust.edu.cn/tzgg.htm',{signal:AbortSignal.timeout(15000),headers:custom});console.log('custom UA',r.status)}catch(e){console.log('custom UA ERR',e.message,e.cause?.code)}
-          })();
-          "
-          node -e "
-          require('node:dns').setDefaultResultOrder('ipv4first');
-          (async()=>{
-            try{const r=await fetch('https://gmxq.qust.edu.cn/jycy.htm',{signal:AbortSignal.timeout(15000),headers:{'User-Agent':'QUST-Opportunity-Radar/1.0'}});console.log('ipv4first',r.status)}catch(e){console.log('ipv4first ERR',e.message,e.cause?.code)}
-          })();
-          "
+          for i in 1 2 3; do
+            node -e "fetch('https://jw.qust.edu.cn/tzgg.htm',{signal:AbortSignal.timeout(10000),headers:{'User-Agent':'QUST-Opportunity-Radar/1.0','Accept-Encoding':'identity','Connection':'close'}}).then(r=>console.log('retry status',r.status)).catch(e=>console.log('retry ERR',e.message,e.cause?.code))"
+            sleep 8
+          done
