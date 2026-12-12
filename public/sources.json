@@ -120,9 +120,9 @@
       "region": "青岛",
       "adapter": "page",
       "scope": "不限校区",
-      "enabled": true,
+      "enabled": false,
       "title": "青岛公共文化服务（常设入口）",
-      "note": "曾出现TLS读取失败；仅核验说明页可访问性，当前班次请另查"
+      "note": "站点强制 HTTPS→HTTP 跳转，按安全策略停用"
     },
     {
       "id": "external-shandong-volunteer",
@@ -238,7 +238,8 @@
       "region": "青岛",
       "adapter": "page",
       "scope": "不限校区",
-      "enabled": true
+      "enabled": false,
+      "note": "站点强制 HTTPS→HTTP 跳转，按安全策略停用"
     },
     {
       "id": "shandong-university-jobs",
