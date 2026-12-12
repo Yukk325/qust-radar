@@ -197,7 +197,7 @@
         "通知公告"
       ],
       "verification": "needs-review",
-      "evidence": "自动抓取于 2026-12-09T10:16:56.124Z。摘要摘自官方正文，抽取结果尚需核验。",
+      "evidence": "自动抓取于 2026-12-12T12:34:31.466Z。摘要摘自官方正文，抽取结果尚需核验。",
       "statusHint": "needs-review"
     },
     {
@@ -694,7 +694,7 @@
         "讲座培训"
       ],
       "verification": "needs-review",
-      "evidence": "自动抓取于 2026-12-12T12:32:02.275Z。摘要摘自官方正文，抽取结果尚需核验。",
+      "evidence": "自动抓取于 2026-12-12T12:34:34.330Z。摘要摘自官方正文，抽取结果尚需核验。",
       "statusHint": "needs-review"
     },
     {
@@ -719,7 +719,7 @@
         "通知公告"
       ],
       "verification": "needs-review",
-      "evidence": "自动抓取于 2026-12-09T10:16:56.142Z。摘要摘自官方正文，抽取结果尚需核验。",
+      "evidence": "自动抓取于 2026-12-12T12:34:31.783Z。摘要摘自官方正文，抽取结果尚需核验。",
       "statusHint": "needs-review"
     },
     {
@@ -956,7 +956,7 @@
         "城市活动"
       ],
       "verification": "needs-review",
-      "evidence": "自动抓取于 2026-12-12T12:32:02.511Z。摘要摘自官方正文，抽取结果尚需核验。",
+      "evidence": "自动抓取于 2026-12-12T12:34:34.529Z。摘要摘自官方正文，抽取结果尚需核验。",
       "statusHint": "needs-review"
     },
     {
@@ -1006,7 +1006,7 @@
         "城市活动"
       ],
       "verification": "needs-review",
-      "evidence": "自动抓取于 2026-12-12T12:32:02.744Z。摘要摘自官方正文，抽取结果尚需核验。",
+      "evidence": "自动抓取于 2026-12-12T12:34:34.731Z。摘要摘自官方正文，抽取结果尚需核验。",
       "statusHint": "needs-review"
     },
     {
@@ -1159,7 +1159,7 @@
         "竞赛比赛"
       ],
       "verification": "needs-review",
-      "evidence": "自动抓取于 2026-12-09T10:16:56.165Z。摘要摘自官方正文，抽取结果尚需核验。",
+      "evidence": "自动抓取于 2026-12-12T12:34:32.081Z。摘要摘自官方正文，抽取结果尚需核验。",
       "statusHint": "archived"
     },
     {
@@ -2788,14 +2788,40 @@
       "verification": "needs-review",
       "evidence": "自动抓取于 2026-12-12T10:59:49.005Z。摘要摘自官方正文，抽取结果尚需核验。请核验当期项目要求，统一报名截止未知。",
       "statusHint": "needs-review"
+    },
+    {
+      "id": "live-1mh3qgt",
+      "title": "الأسئلة الشائعة تنظيم صفحاتك في مجموعات يمكنك حفظ المحتوى وتصنيفه حسب إعداداتك المفضّلة.",
+      "category": "研学实践",
+      "region": "国际",
+      "scope": "不限校区",
+      "participation": "资格待确认",
+      "eligibility": "参加对象待核验；具体学院、年级和资格以原文为准",
+      "source": "Google · Summer of Code FAQ",
+      "sourceId": "gsoc",
+      "sourceUrl": "https://developers.google.com/open-source/gsoc/faq?hl=ar",
+      "publishedAt": null,
+      "deadline": null,
+      "eventDate": null,
+      "entryType": "portal",
+      "summary": "تستخدم Google تكنولوجيا الذكاء الاصطناعي لترجمة المحتوى إلى لغتك المفضّلة، وقد تتضمّن بعض الأخطاء. الصفحة الرئيسية المنتجات Open Source Programs Office Goog",
+      "audience": "参加对象待核验；具体学院、年级和资格以原文为准",
+      "studentEligible": null,
+      "location": null,
+      "tags": [
+        "研学实践"
+      ],
+      "verification": "needs-review",
+      "evidence": "自动抓取于 2026-12-12T12:34:31.013Z。摘要摘自官方正文，抽取结果尚需核验。请核验当期项目要求，统一报名截止未知。",
+      "statusHint": "needs-review"
     }
   ],
-  "updatedAt": "2026-12-12T12:32:08.496Z",
+  "updatedAt": "2026-12-12T12:34:40.399Z",
   "snapshotDate": "2026-11-30",
   "mode": "snapshot",
   "refresh": {
     "running": false,
-    "lastRun": "2026-12-12T12:32:08.496Z",
+    "lastRun": "2026-12-12T12:34:40.399Z",
     "results": [
       {
         "id": "student",
@@ -2806,7 +2832,7 @@
         "message": "检索失败，已保留已有数据",
         "count": 0,
         "error": "无法连接到该来源（域名不可用或网络受限）",
-        "checkedAt": "2026-12-12T12:31:45.541Z"
+        "checkedAt": "2026-12-12T12:34:18.728Z"
       },
       {
         "id": "innovation",
@@ -2817,7 +2843,7 @@
         "message": "检索失败，已保留已有数据",
         "count": 0,
         "error": "无法连接到该来源（域名不可用或网络受限）",
-        "checkedAt": "2026-12-12T12:31:45.543Z"
+        "checkedAt": "2026-12-12T12:34:18.726Z"
       },
       {
         "id": "contests",
@@ -2828,7 +2854,7 @@
         "message": "检索失败，已保留已有数据",
         "count": 0,
         "error": "无法连接到该来源（域名不可用或网络受限）",
-        "checkedAt": "2026-12-12T12:31:45.544Z"
+        "checkedAt": "2026-12-12T12:34:18.730Z"
       },
       {
         "id": "funding",
@@ -2839,7 +2865,7 @@
         "message": "检索失败，已保留已有数据",
         "count": 0,
         "error": "无法连接到该来源（域名不可用或网络受限）",
-        "checkedAt": "2026-12-12T12:31:45.796Z"
+        "checkedAt": "2026-12-12T12:34:18.982Z"
       },
       {
         "id": "honors",
@@ -2850,19 +2876,18 @@
         "message": "检索失败，已保留已有数据",
         "count": 0,
         "error": "无法连接到该来源（域名不可用或网络受限）",
-        "checkedAt": "2026-12-12T12:31:45.798Z"
+        "checkedAt": "2026-12-12T12:34:18.984Z"
       },
       {
         "id": "academic",
         "name": "教务处 · 通知公告",
         "url": "https://jw.qust.edu.cn/tzgg.htm",
         "region": "校内",
-        "status": "ok",
-        "message": "已检索",
-        "count": 3,
-        "error": null,
-        "errors": [],
-        "checkedAt": "2026-12-12T12:31:50.085Z"
+        "status": "error",
+        "message": "检索失败，已保留已有数据",
+        "count": 0,
+        "error": "无法连接到该来源（域名不可用或网络受限）",
+        "checkedAt": "2026-12-12T12:34:20.035Z"
       },
       {
         "id": "graduate",
@@ -2873,7 +2898,7 @@
         "message": "检索失败，已保留已有数据",
         "count": 0,
         "error": "无法连接到该来源（域名不可用或网络受限）",
-        "checkedAt": "2026-12-12T12:31:47.160Z"
+        "checkedAt": "2026-12-12T12:34:19.495Z"
       },
       {
         "id": "exchange",
@@ -2884,7 +2909,7 @@
         "message": "检索失败，已保留已有数据",
         "count": 0,
         "error": "无法连接到该来源（域名不可用或网络受限）",
-        "checkedAt": "2026-12-12T12:31:47.657Z"
+        "checkedAt": "2026-12-12T12:34:20.238Z"
       },
       {
         "id": "international",
@@ -2895,7 +2920,7 @@
         "message": "检索失败，已保留已有数据",
         "count": 0,
         "error": "无法连接到该来源（域名不可用或网络受限）",
-        "checkedAt": "2026-12-12T12:31:47.659Z"
+        "checkedAt": "2026-12-12T12:34:20.240Z"
       },
       {
         "id": "youth",
@@ -2906,7 +2931,7 @@
         "message": "检索失败，已保留已有数据",
         "count": 0,
         "error": "无法连接到该来源（域名不可用或网络受限）",
-        "checkedAt": "2026-12-12T12:31:48.475Z"
+        "checkedAt": "2026-12-12T12:34:21.327Z"
       },
       {
         "id": "external-ncss",
@@ -2918,7 +2943,7 @@
         "count": 1,
         "error": null,
         "errors": [],
-        "checkedAt": "2026-12-12T12:31:51.364Z"
+        "checkedAt": "2026-12-12T12:34:23.014Z"
       },
       {
         "id": "external-xuezh",
@@ -2930,7 +2955,7 @@
         "count": 1,
         "error": null,
         "errors": [],
-        "checkedAt": "2026-12-12T12:31:50.492Z"
+        "checkedAt": "2026-12-12T12:34:22.344Z"
       },
       {
         "id": "external-qingdao-culture",
@@ -2941,7 +2966,7 @@
         "message": "检索失败，已保留已有数据",
         "count": 0,
         "error": "请求超时未响应，已跳过该页面",
-        "checkedAt": "2026-12-12T12:31:59.085Z"
+        "checkedAt": "2026-12-12T12:34:30.327Z"
       },
       {
         "id": "external-shandong-volunteer",
@@ -2952,7 +2977,7 @@
         "message": "检索失败，已保留已有数据",
         "count": 0,
         "error": "请求超时未响应，已跳过该页面",
-        "checkedAt": "2026-12-12T12:31:59.492Z"
+        "checkedAt": "2026-12-12T12:34:31.345Z"
       },
       {
         "id": "intl-unv",
@@ -2964,7 +2989,7 @@
         "count": 1,
         "error": null,
         "errors": [],
-        "checkedAt": "2026-12-12T12:31:51.648Z"
+        "checkedAt": "2026-12-12T12:34:23.294Z"
       },
       {
         "id": "intl-cern",
@@ -2976,7 +3001,7 @@
         "count": 1,
         "error": null,
         "errors": [],
-        "checkedAt": "2026-12-12T12:31:52.487Z"
+        "checkedAt": "2026-12-12T12:34:24.405Z"
       },
       {
         "id": "intl-erasmus-mundus",
@@ -2988,7 +3013,7 @@
         "count": 1,
         "error": null,
         "errors": [],
-        "checkedAt": "2026-12-12T12:31:52.818Z"
+        "checkedAt": "2026-12-12T12:34:24.753Z"
       },
       {
         "id": "intl-drivendata",
@@ -3000,7 +3025,7 @@
         "count": 1,
         "error": null,
         "errors": [],
-        "checkedAt": "2026-12-12T12:31:53.827Z"
+        "checkedAt": "2026-12-12T12:34:25.703Z"
       },
       {
         "id": "qust-job",
@@ -3011,7 +3036,7 @@
         "message": "检索失败，已保留已有数据",
         "count": 0,
         "error": "无法连接到该来源（域名不可用或网络受限）",
-        "checkedAt": "2026-12-12T12:31:56.840Z"
+        "checkedAt": "2026-12-12T12:34:26.590Z"
       },
       {
         "id": "gaomi-employment",
@@ -3022,7 +3047,7 @@
         "message": "检索失败，已保留已有数据",
         "count": 0,
         "error": "无法连接到该来源（域名不可用或网络受限）",
-        "checkedAt": "2026-12-12T12:31:57.706Z"
+        "checkedAt": "2026-12-12T12:34:27.800Z"
       },
       {
         "id": "qust-yzs",
@@ -3033,29 +3058,31 @@
         "message": "检索失败，已保留已有数据",
         "count": 0,
         "error": "无法连接到该来源（域名不可用或网络受限）",
-        "checkedAt": "2026-12-12T12:31:58.570Z"
+        "checkedAt": "2026-12-12T12:34:29.184Z"
       },
       {
         "id": "qust-cl",
         "name": "材料学院 · 通知公告",
         "url": "https://cl.qust.edu.cn/index/tzgg.htm",
         "region": "校内",
-        "status": "error",
-        "message": "检索失败，已保留已有数据",
-        "count": 0,
-        "error": "无法连接到该来源（域名不可用或网络受限）",
-        "checkedAt": "2026-12-12T12:31:59.156Z"
+        "status": "ok",
+        "message": "已检索",
+        "count": 3,
+        "error": null,
+        "errors": [],
+        "checkedAt": "2026-12-12T12:34:32.082Z"
       },
       {
         "id": "qust-ha",
         "name": "环安学院 · 通知公告",
         "url": "https://ha.qust.edu.cn/index/tzgg.htm",
         "region": "校内",
-        "status": "error",
-        "message": "检索失败，已保留已有数据",
+        "status": "ok",
+        "message": "已检索",
         "count": 0,
-        "error": "无法连接到该来源（域名不可用或网络受限）",
-        "checkedAt": "2026-12-12T12:31:59.625Z"
+        "error": null,
+        "errors": [],
+        "checkedAt": "2026-12-12T12:34:31.395Z"
       },
       {
         "id": "qingdao-employment",
@@ -3066,7 +3093,7 @@
         "message": "检索失败，已保留已有数据",
         "count": 0,
         "error": "请求超时未响应，已跳过该页面",
-        "checkedAt": "2026-12-12T12:32:08.157Z"
+        "checkedAt": "2026-12-12T12:34:40.345Z"
       },
       {
         "id": "shandong-university-jobs",
@@ -3077,7 +3104,7 @@
         "message": "检索失败，已保留已有数据",
         "count": 0,
         "error": "请求超时未响应，已跳过该页面",
-        "checkedAt": "2026-12-12T12:32:08.493Z"
+        "checkedAt": "2026-12-12T12:34:40.395Z"
       },
       {
         "id": "gsoc",
@@ -3089,7 +3116,7 @@
         "count": 1,
         "error": null,
         "errors": [],
-        "checkedAt": "2026-12-12T12:31:59.938Z"
+        "checkedAt": "2026-12-12T12:34:32.712Z"
       },
       {
         "id": "city-museum",
@@ -3100,7 +3127,7 @@
         "message": "检索失败，已保留已有数据",
         "count": 0,
         "error": "无法连接到该来源（域名不可用或网络受限）",
-        "checkedAt": "2026-12-12T12:32:01.030Z"
+        "checkedAt": "2026-12-12T12:34:33.371Z"
       },
       {
         "id": "city-library",
@@ -3112,7 +3139,7 @@
         "count": 3,
         "error": null,
         "errors": [],
-        "checkedAt": "2026-12-12T12:32:02.745Z"
+        "checkedAt": "2026-12-12T12:34:34.733Z"
       },
       {
         "id": "city-shinan-culture",
@@ -3123,7 +3150,7 @@
         "message": "检索失败，已保留已有数据",
         "count": 0,
         "error": "栏目未识别到官方详情链接，已保留已有数据",
-        "checkedAt": "2026-12-12T12:32:04.114Z"
+        "checkedAt": "2026-12-12T12:34:35.709Z"
       }
     ],
     "discovered": 0,
