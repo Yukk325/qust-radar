@@ -3,8 +3,6 @@ name: pages
 on:
   push:
     branches: [main]
-    paths-ignore:
-      - public/data.json
   schedule:
     # 每 6 小时抓取一次；避开整点以降低 GitHub 排队延迟。
     - cron: '17 */6 * * *'
