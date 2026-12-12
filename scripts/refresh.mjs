@@ -6,6 +6,7 @@ import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createService } from '../lib/service.mjs';
 import { mergeSnapshotCache } from '../server.mjs';
+import { configureRelay } from '../lib/crawler.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const REGIONS = ['校内', '青岛', '山东', '全国', '国际', '线上'];
@@ -23,6 +24,13 @@ const timeout = Math.max(5000, Number(process.env.REFRESH_TIMEOUT_MS || 180000))
 // Optional first argument restricts the run to one region, e.g. `node scripts/refresh.mjs 线上`.
 const regionArg = process.argv.slice(2).find(arg => !arg.startsWith('--')) || null;
 const region = regionArg && REGIONS.includes(regionArg) ? regionArg : null;
+
+// Optional free Cloudflare Worker relay for hosts that block GitHub runners.
+if (process.env.RELAY_URL) {
+  const relayHosts = (process.env.RELAY_HOSTS || 'qust.edu.cn').split(',').map(host => host.trim()).filter(Boolean);
+  configureRelay({ url: process.env.RELAY_URL, token: process.env.RELAY_TOKEN || '', hosts: relayHosts });
+  console.log(`[refresh] relay enabled for ${relayHosts.join(', ')}${process.env.RELAY_TOKEN ? '' : ' (no token!)'}`);
+}
 
 const save = async state => {
   await mkdir(resolve(root, 'data'), { recursive: true });

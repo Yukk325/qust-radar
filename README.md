@@ -68,4 +68,5 @@
 - `scripts/refresh.mjs` 本地与云端共用；`scripts/build-pages.mjs` 生成 `dist/pages/`（`.mjs` 转 `.js`、相对路径、静态标记、来源面板上次结果）；
 - `scripts/merge-refresh.mjs` 把多个 runner 的结果按来源合并：某个来源在哪份里成功就用哪份，全部失败则保留上一轮；
 - `data/cache.json` 仍是本机缓存（已被 `.gitignore` 忽略），云端只用提交后的 `public/data.json` 作为上一轮状态；
-- GitHub Actions 使用海外网络，部分国内来源（例如多数 `qust.edu.cn` 子站、青岛市博物馆）可能连接失败；失败会保留已有数据并在“信息来源”面板显示，国内内容可用本地 `刷新并发布.cmd` 补抓后 push。
+- GitHub Actions 使用海外网络，部分国内来源（例如多数 `qust.edu.cn` 子站、青岛市博物馆）可能连接失败；失败会保留已有数据并在“信息来源”面板显示，国内内容可用本地 `刷新并发布.cmd` 补抓后 push；
+- 国内来源被运行器网络拦截时，可部署免费的 Cloudflare Worker 中继：把 `cloudflare/relay.mjs` 部署为 Worker，在仓库 Secrets 配置 `RELAY_URL` 和 `RELAY_TOKEN`，详见 [Cloudflare 中继说明](docs/cloudflare-relay.md)。
