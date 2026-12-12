@@ -52,7 +52,7 @@
 
 ## GitHub Pages 自动更新（可选）
 
-仓库自带 `.github/workflows/pages.yml`：定时（默认每 6 小时）抓取固定公开来源，写回 `public/data.json`，构建静态版并发布到 GitHub Pages；推送代码也会触发部署。线上地址：<https://yukk325.github.io/qust-radar/>。
+仓库自带 `.github/workflows/pages.yml`：定时（默认每 6 小时）抓取固定公开来源，写回 `public/data.json`，构建静态版并发布到 GitHub Pages；推送代码也会触发部署。定时/手动触发时并行 3 个 runner，按来源择优合并结果（`scripts/merge-refresh.mjs`），降低单个 runner 网络受限的影响。线上地址：<https://yukk325.github.io/qust-radar/>。
 
 首次上线：
 
@@ -66,5 +66,6 @@
 - 本地随时双击 `刷新并发布.cmd`（需 Node 20+ 和已配置的 git）即可抓取、提交并 push；云端会在下次运行时合并最新数据；
 - 静态版没有 `/api`，右上角“检索更新”会弹出提示，说明需要本地运行 Node 服务；本地版行为不变；
 - `scripts/refresh.mjs` 本地与云端共用；`scripts/build-pages.mjs` 生成 `dist/pages/`（`.mjs` 转 `.js`、相对路径、静态标记、来源面板上次结果）；
+- `scripts/merge-refresh.mjs` 把多个 runner 的结果按来源合并：某个来源在哪份里成功就用哪份，全部失败则保留上一轮；
 - `data/cache.json` 仍是本机缓存（已被 `.gitignore` 忽略），云端只用提交后的 `public/data.json` 作为上一轮状态；
 - GitHub Actions 使用海外网络，部分国内来源（例如多数 `qust.edu.cn` 子站、青岛市博物馆）可能连接失败；失败会保留已有数据并在“信息来源”面板显示，国内内容可用本地 `刷新并发布.cmd` 补抓后 push。

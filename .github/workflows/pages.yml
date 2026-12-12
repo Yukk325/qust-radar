@@ -20,29 +20,73 @@ permissions:
   id-token: write
 
 jobs:
-  build:
+  refresh:
+    # Push 事件只部署，不抓取；定时/手动触发时并行 3 个 runner，降低单个 runner 网络受限的影响。
+    if: github.event_name != 'push'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
+      - uses: actions/checkout@v4
 
-      - name: Setup Node
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: 20
 
-      - name: Test
-        run: node --test
-
-      - name: Refresh snapshot
-        if: github.event_name != 'push'
+      - name: Refresh snapshot (runner ${{ matrix.shard }})
         continue-on-error: true
         env:
           REFRESH_TIMEOUT_MS: '180000'
         run: node scripts/refresh.mjs
+
+      - name: Stage result
+        if: always()
+        run: |
+          mkdir -p refresh-output
+          cp public/data.json "refresh-output/data-${{ matrix.shard }}.json"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: refresh-${{ matrix.shard }}
+          path: refresh-output
+          if-no-files-found: warn
+          retention-days: 1
+
+  publish:
+    needs: refresh
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Download refresh results
+        if: github.event_name != 'push'
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          pattern: refresh-*
+          path: refresh-artifacts
+          merge-multiple: true
+
+      - name: Merge refresh results
+        if: github.event_name != 'push'
+        run: |
+          mkdir -p refresh-artifacts
+          node scripts/merge-refresh.mjs refresh-artifacts public/data.json
+
+      - name: Test
+        run: node --test
 
       - name: Build Pages bundle
         run: node scripts/build-pages.mjs
@@ -73,7 +117,7 @@ jobs:
           path: dist/pages
 
   deploy:
-    needs: build
+    needs: publish
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment:
