@@ -21,14 +21,19 @@ test('merge keeps the best run per source and rescues sources that failed elsewh
     opportunities: [row('base', 'seed'), row('a1', 's1', { title: 'stale' }), row('b1', 's2')],
     refresh: { lastRun: '2026-12-03T00:00:00Z', selected: 2, results: [result('s1', 'error'), result('s2', 'ok')] }
   };
+  const runC = {
+    updatedAt: '2026-12-04T00:00:00Z',
+    opportunities: [row('base', 'seed'), row('c1', 's2')],
+    refresh: { lastRun: '2026-12-04T00:00:00Z', selected: 2, results: [result('s1', 'error'), result('s2', 'ok')] }
+  };
 
-  const merged = mergeRefreshData(base, [runA, runB]);
-  assert.deepEqual(merged.opportunities.map(o => o.id).sort(), ['a1', 'b1', 'base']);
+  const merged = mergeRefreshData(base, [runA, runB, runC]);
+  assert.deepEqual(merged.opportunities.map(o => o.id).sort(), ['a1', 'b1', 'base', 'c1']);
   assert.equal(merged.opportunities.find(o => o.id === 'a1').title, 'a1');
   assert.equal(merged.refresh.results.find(r => r.id === 's1').status, 'ok');
   assert.equal(merged.refresh.results.find(r => r.id === 's2').status, 'ok');
   assert.equal(merged.mode, 'snapshot');
-  assert.equal(merged.refresh.lastRun, '2026-12-03T00:00:00Z');
+  assert.equal(merged.refresh.lastRun, '2026-12-04T00:00:00Z');
 });
 
 test('merge preserves the previous snapshot when every run failed', () => {

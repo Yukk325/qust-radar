@@ -16,6 +16,11 @@ export function mergeRefreshData(base, artifacts) {
   const primary = runs[0] || null;
   const byId = new Map(baseRows.map(row => [row.id, row]));
   for (const row of primary?.opportunities || []) byId.set(row.id, row);
+  // Keep new records discovered only by non-primary runs, even when their source
+  // already succeeded on the primary run.
+  for (const run of runs.slice(1)) {
+    for (const row of run.opportunities) if (!byId.has(row.id)) byId.set(row.id, row);
+  }
 
   const results = new Map();
   for (const row of base?.refresh?.results || []) results.set(row.id, row);
