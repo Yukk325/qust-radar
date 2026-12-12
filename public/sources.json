@@ -1,0 +1,297 @@
+{
+  "sources": [
+    {
+      "id": "student",
+      "name": "学生工作部 · 通知公告",
+      "url": "https://student.qust.edu.cn/tzgg.htm",
+      "category": "通知公告",
+      "enabled": true,
+      "region": "校内",
+      "adapter": "listing"
+    },
+    {
+      "id": "innovation",
+      "name": "创新创业学院 · 通知公告",
+      "url": "https://student.qust.edu.cn/cxcy1/tzgg.htm",
+      "category": "竞赛比赛",
+      "enabled": true,
+      "region": "校内",
+      "adapter": "listing"
+    },
+    {
+      "id": "contests",
+      "name": "创新创业学院 · 赛事活动",
+      "url": "https://student.qust.edu.cn/cxcy1/sshd.htm",
+      "category": "竞赛比赛",
+      "enabled": true,
+      "region": "校内",
+      "adapter": "listing"
+    },
+    {
+      "id": "funding",
+      "name": "学生资助中心 · 通知公告",
+      "url": "https://student.qust.edu.cn/xszz1/tzgg.htm",
+      "category": "奖学金评优",
+      "enabled": true,
+      "region": "校内",
+      "adapter": "listing"
+    },
+    {
+      "id": "honors",
+      "name": "学生工作部 · 学生表彰奖励",
+      "url": "https://student.qust.edu.cn/jygl1/xsbzjl.htm",
+      "category": "奖学金评优",
+      "enabled": true,
+      "region": "校内",
+      "adapter": "listing"
+    },
+    {
+      "id": "academic",
+      "name": "教务处 · 通知公告",
+      "url": "https://jw.qust.edu.cn/tzgg.htm",
+      "category": "通知公告",
+      "enabled": true,
+      "region": "校内",
+      "adapter": "listing"
+    },
+    {
+      "id": "graduate",
+      "name": "研究生院 · 通知公告",
+      "url": "https://grad.qust.edu.cn/tzgg.htm",
+      "category": "通知公告",
+      "enabled": true,
+      "region": "校内",
+      "adapter": "listing"
+    },
+    {
+      "id": "exchange",
+      "name": "国际交流合作处 · 项目通知",
+      "url": "https://ieco.qust.edu.cn/xscg/xmtz.htm",
+      "category": "交流交换",
+      "enabled": true,
+      "region": "国际",
+      "adapter": "listing"
+    },
+    {
+      "id": "international",
+      "name": "国际交流合作处 · 通知公告",
+      "url": "https://ieco.qust.edu.cn/tzgg.htm",
+      "category": "交流交换",
+      "enabled": true,
+      "region": "国际",
+      "adapter": "listing"
+    },
+    {
+      "id": "youth",
+      "name": "校团委 · 通知公告",
+      "url": "https://gqt.qust.edu.cn/index/tzgg.htm",
+      "category": "通知公告",
+      "enabled": true,
+      "region": "校内",
+      "adapter": "listing"
+    },
+    {
+      "id": "external-ncss",
+      "name": "国家大学生就业服务平台实习栏目",
+      "url": "https://admin.ncss.cn/student/jobs/internindex.html",
+      "category": "实习就业",
+      "region": "全国",
+      "adapter": "page",
+      "enabled": true,
+      "scope": "不限校区",
+      "title": "国家大学生就业服务平台实习栏目（常设入口）"
+    },
+    {
+      "id": "external-xuezh",
+      "name": "学信网大学生职业能力培养专题",
+      "url": "https://xz.chsi.com.cn/xz/zt/jqzynl.shtml",
+      "category": "讲座培训",
+      "region": "线上",
+      "adapter": "page",
+      "enabled": true,
+      "scope": "不限校区",
+      "title": "学信网大学生职业能力培养专题（常设入口）"
+    },
+    {
+      "id": "external-qingdao-culture",
+      "name": "青岛市文化公共服务官方说明",
+      "url": "https://www.qingdao.gov.cn/zwgk/xxgk/whly/gkml/gzxx/202603/t20260331_10550106.shtml",
+      "category": "本地生活",
+      "region": "青岛",
+      "adapter": "page",
+      "scope": "不限校区",
+      "enabled": true,
+      "title": "青岛公共文化服务（常设入口）",
+      "note": "曾出现TLS读取失败；仅核验说明页可访问性，当前班次请另查"
+    },
+    {
+      "id": "external-shandong-volunteer",
+      "name": "志愿山东平台迁移官方公告",
+      "url": "https://qdwmsj.qingdao.gov.cn/html/dongtaitongzhi/2026/1112/11844.html",
+      "category": "志愿活动",
+      "region": "山东",
+      "adapter": "page",
+      "scope": "不限校区",
+      "enabled": true,
+      "title": "志愿山东注册渠道说明（常设入口）",
+      "note": "公告可读不代表具体志愿岗位开放，须进入小程序核对"
+    },
+    {
+      "id": "intl-unv",
+      "name": "UNV 线上志愿官方入口",
+      "url": "https://www.unv.org/become-online-volunteer",
+      "category": "志愿活动",
+      "region": "国际",
+      "adapter": "page",
+      "enabled": true,
+      "scope": "不限校区",
+      "title": "UNV 线上志愿官方入口（常设入口）"
+    },
+    {
+      "id": "intl-cern",
+      "name": "CERN 暑期科研官方入口",
+      "url": "https://careers.cern/programmes/summer-studentship/",
+      "category": "研学实践",
+      "region": "国际",
+      "adapter": "page",
+      "enabled": true,
+      "scope": "不限校区",
+      "title": "CERN 暑期科研官方入口（常设入口）"
+    },
+    {
+      "id": "intl-erasmus-mundus",
+      "name": "Erasmus Mundus 联合硕士官方入口",
+      "url": "https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters",
+      "category": "奖学金评优",
+      "region": "国际",
+      "adapter": "page",
+      "enabled": true,
+      "scope": "不限校区",
+      "title": "Erasmus Mundus 联合硕士官方入口（常设入口）"
+    },
+    {
+      "id": "intl-drivendata",
+      "name": "DrivenData 官方赛事目录",
+      "url": "https://www.drivendata.org/competitions/search/",
+      "category": "竞赛比赛",
+      "region": "国际",
+      "adapter": "page",
+      "enabled": true,
+      "scope": "不限校区",
+      "title": "DrivenData 官方赛事目录（常设入口）"
+    },
+    {
+      "id": "qust-job",
+      "name": "青科大就业服务平台",
+      "url": "https://job.qust.edu.cn/qust/front/index",
+      "category": "实习就业",
+      "region": "校内",
+      "adapter": "page",
+      "scope": "全校",
+      "enabled": true
+    },
+    {
+      "id": "gaomi-employment",
+      "name": "高密校区 · 就业创业",
+      "url": "https://gmxq.qust.edu.cn/jycy.htm",
+      "category": "实习就业",
+      "region": "校内",
+      "adapter": "listing",
+      "scope": "高密",
+      "enabled": true
+    },
+    {
+      "id": "qust-yzs",
+      "name": "青科大研招网 · 最新通知",
+      "url": "https://yzs.qust.edu.cn/zxtz.htm",
+      "category": "保研推免",
+      "region": "校内",
+      "adapter": "listing",
+      "scope": "范围待确认",
+      "enabled": true
+    },
+    {
+      "id": "qust-cl",
+      "name": "材料学院 · 通知公告",
+      "url": "https://cl.qust.edu.cn/index/tzgg.htm",
+      "category": "通知公告",
+      "region": "校内",
+      "adapter": "listing",
+      "scope": "四方",
+      "enabled": true
+    },
+    {
+      "id": "qust-ha",
+      "name": "环安学院 · 通知公告",
+      "url": "https://ha.qust.edu.cn/index/tzgg.htm",
+      "category": "通知公告",
+      "region": "校内",
+      "adapter": "listing",
+      "scope": "四方",
+      "enabled": true
+    },
+    {
+      "id": "qingdao-employment",
+      "name": "青岛政务网 · 就业服务",
+      "url": "https://www.qingdao.gov.cn/zfwf/zdlyzl/jiuyefw/",
+      "category": "实习就业",
+      "region": "青岛",
+      "adapter": "page",
+      "scope": "不限校区",
+      "enabled": true
+    },
+    {
+      "id": "shandong-university-jobs",
+      "name": "山东省大学生就业服务平台",
+      "url": "https://gxjy.sdei.edu.cn/index.jsp",
+      "category": "实习就业",
+      "region": "山东",
+      "adapter": "page",
+      "scope": "不限校区",
+      "enabled": true
+    },
+    {
+      "id": "gsoc",
+      "name": "Google · Summer of Code FAQ",
+      "url": "https://developers.google.com/open-source/gsoc/faq",
+      "category": "研学实践",
+      "region": "国际",
+      "adapter": "page",
+      "scope": "不限校区",
+      "enabled": true
+    },
+    {
+      "id": "city-museum",
+      "name": "青岛市博物馆 · 展览与活动",
+      "url": "https://www.qingdaomuseum.cn/",
+      "category": "展览演出",
+      "region": "青岛",
+      "scope": "不限校区",
+      "adapter": "listing",
+      "listingKind": "museum",
+      "enabled": true
+    },
+    {
+      "id": "city-library",
+      "name": "青岛市图书馆 · 活动预告",
+      "url": "https://qdlib.net/html/huodongyugao/",
+      "category": "城市活动",
+      "region": "青岛",
+      "scope": "不限校区",
+      "adapter": "listing",
+      "listingKind": "library",
+      "enabled": true
+    },
+    {
+      "id": "city-shinan-culture",
+      "name": "市南区文化馆 · 活动预告",
+      "url": "https://www.qdsnqwhg.cn/html/huodongyugao/",
+      "category": "城市活动",
+      "region": "青岛",
+      "scope": "不限校区",
+      "adapter": "listing",
+      "listingKind": "culture",
+      "enabled": true
+    }
+  ]
+}

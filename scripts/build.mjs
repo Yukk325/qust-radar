@@ -1,0 +1,21 @@
+import {readFile,writeFile,mkdir,readdir,copyFile} from 'node:fs/promises';
+import {resolve,dirname,extname} from 'node:path';
+import {fileURLToPath} from 'node:url';
+const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
+const read=p=>readFile(resolve(root,p),'utf8');
+const seed=JSON.parse(await read('data/seed.json')),sources=JSON.parse(await read('data/sources.json'));
+const tuiming=JSON.parse(await read('data/tuiming.json'));
+await writeFile(resolve(root,'public/data.json'),JSON.stringify({...seed,mode:'snapshot'},null,2));
+await writeFile(resolve(root,'public/sources.json'),JSON.stringify({sources},null,2));
+await writeFile(resolve(root,'public/tuiming.json'),JSON.stringify(tuiming,null,2));
+const assets={};const types={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.svg':'image/svg+xml','.json':'application/json; charset=utf-8'};
+for(const file of await readdir(resolve(root,'public'))){if(types[extname(file)])assets['/'+file]={type:types[extname(file)],body:await read('public/'+file)};}
+const trusted=(await read('public/trusted-hosts.mjs')).replace(/^export /gm,'');
+const topics=(await read('public/topics.mjs')).replace(/^export /gm,'');
+const crawler=(await read('lib/crawler.mjs')).replace(/^import .*from .*;\r?\n/gm,'').replace(/^export /gm,'');
+const service=(await read('lib/service.mjs')).replace(/^import .*from .*;\r?\n/gm,'').replace(/^export /gm,'');
+const code=[trusted,topics,crawler,service,`const SEED=${JSON.stringify(seed)};const SOURCES=${JSON.stringify(sources)};const ASSETS=${JSON.stringify(assets)};`,await read('worker/index.mjs')].join('\n');
+await mkdir(resolve(root,'dist/server'),{recursive:true});await mkdir(resolve(root,'dist/.openai'),{recursive:true});
+await writeFile(resolve(root,'dist/server/index.js'),code);
+await copyFile(resolve(root,'.openai/hosting.json'),resolve(root,'dist/.openai/hosting.json'));
+console.log(`Built Worker: ${Buffer.byteLength(code)} bytes; ${Object.keys(assets).length} assets; ${seed.opportunities.length} snapshot records.`);

@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.sites-local/
+.codex/
+data/cache.json
+reference.html
+docs/reference.css
+*.zip
+*.tar.gz
+*.log
+_dup-archive-*/

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="面向青科大学生的机会雷达：校区、青岛、山东、全国与国际机会，按地区、参与条件和截止时间筛选。">
+  <meta name="theme-color" content="#f4efe4"><title>机会雷达 · 青岛科技大学</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#results">跳转到机会列表</a>
+<header><div class="wrap">
+  <div class="headrow"><div class="brand"><span class="radar" aria-hidden="true"></span><h1>机会雷达<small>Opportunity radar · 学生机会索引</small></h1></div><span class="edition">青岛科技大学 <span>QUST</span></span></div>
+  <p class="tagline">查青科大近期能参加的项目，也从身边和网上找点新事做。<a href="#directory">更多检索入口</a></p>
+  <div class="overview"><div class="stats" aria-label="收录统计"><div class="stat"><div class="n" id="total">—</div><div class="l">收录机会</div></div><div class="stat hot"><div class="n" id="active">—</div><div class="l">有明确截止</div></div><div class="stat warn"><div class="n" id="urgent">—</div><div class="l">7 天内截止</div></div><div class="stat"><div class="n" id="source-count">—</div><div class="l">公开信息源</div></div></div><div class="head-actions"><button class="btn" id="sources-btn">信息来源</button><button class="btn solid" id="refresh-btn"><span aria-hidden="true">↻</span> 检索更新</button></div></div>
+  <p class="updated" id="updated">正在读取信息快照…</p>
+</div></header>
+<section id="filterbar" aria-label="筛选机会"><div class="wrap">
+  <div id="opportunity-views" class="opportunity-views" role="group" aria-label="机会状态">
+    <button type="button" data-view="current" aria-pressed="true">近期项目 <span data-view-count></span></button>
+    <button type="button" data-view="explore" aria-pressed="false">入门与常设 <span data-view-count></span></button>
+    <button type="button" data-view="pending" aria-pressed="false">待核验 <span data-view-count></span></button>
+    <button type="button" data-view="all" aria-pressed="false">全部 <span data-view-count></span></button>
+  </div>
+  <div class="interest-bar" id="interests" role="group" aria-label="按兴趣找入门机会" hidden>
+    <span>按兴趣找</span>
+    <button type="button" class="chip" data-interest="" aria-pressed="true">全部</button>
+    <button type="button" class="chip" data-interest="自然与科学" aria-pressed="false">自然与科学</button>
+    <button type="button" class="chip" data-interest="公益与文化" aria-pressed="false">公益与文化</button>
+    <button type="button" class="chip" data-interest="技能与学习" aria-pressed="false">技能与学习</button>
+    <button type="button" class="chip" data-interest="在青岛参与" aria-pressed="false">在青岛参与</button>
+  </div>
+  <div class="frow"><div class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 5 5"/></svg><input type="search" id="q" aria-label="搜索机会" placeholder="搜索：竞赛 / 讲座 / 奖学金 / 蓝桥杯 / 海外…"></div>
+  <select id="region" aria-label="机会地区"><option>全部地区</option><option>校内</option><option>青岛</option><option>山东</option><option>全国</option><option>国际</option><option>线上</option></select>
+  <select id="scope" aria-label="适用校区"><option>全部校区</option><option>全校</option><option>崂山</option><option>四方</option><option>高密</option><option>黄岛</option><option>济南</option></select>
+  <select id="participation" aria-label="参与条件"><option>全部参与条件</option><option>可直接参与</option><option>有条件参与</option><option>资格待确认</option><option>历史参考</option></select>
+  <select id="sort" aria-label="排列顺序"><option value="recommended">近期机会优先</option><option value="deadline">截止最紧优先</option><option value="latest">最新发布优先</option></select>
+  <label class="toggle"><input type="checkbox" id="include-closed">含已结束</label></div>
+  <div id="categories" aria-label="机会分类"></div>
+  <p class="scope-note" id="view-description">查看日期已核验的报名、活动和开放项目。</p>
+</div></section>
+<main class="wrap" id="results">
+  <section id="tuiming" class="topic" aria-labelledby="tuiming-title">
+    <div class="topic-head"><div><h2 id="tuiming-title">保研推免专题</h2><p>查校内推荐、学院细则和外校接收，对照最近两轮官方文件。</p></div><button class="btn" id="topic-toggle" aria-expanded="false" aria-controls="topic-body">查看专题</button></div>
+    <div id="topic-body" hidden>
+      <div class="chips" id="topic-tabs" role="group" aria-label="推免资料类型"></div>
+      <div class="topic-controls" id="topic-controls" hidden><label for="topic-group">对照单位</label><select id="topic-group"></select></div>
+      <div id="topic-content" aria-live="polite"></div>
+    </div>
+  </section>
+  <div class="listbar"><p id="result-count" role="status" aria-live="polite">正在加载…</p><div class="list-actions"><button class="text-btn" id="favorites-btn" aria-pressed="false">☆ 我的收藏</button><span class="divider"></span><button class="text-btn" id="export-btn">导出当前结果</button></div></div>
+  <div id="notice" class="notice" hidden></div><div id="list" aria-label="机会列表"></div>
+  <div class="more-row" id="more-row" hidden><button class="btn" id="more-btn">加载更多</button></div>
+  <div id="empty" hidden><div class="empty-radar" aria-hidden="true">◎</div><h2>暂时没有匹配的机会</h2><p>查看全部机会，或去 <a href="#directory">更多检索入口</a> 查原站。</p><button class="btn" id="show-all-btn">查看全部机会</button> <button class="btn" id="reset-btn">重置筛选</button></div>
+</main>
+<section class="directory wrap" id="directory" aria-labelledby="directory-title">
+  <h2 id="directory-title">更多检索入口</h2>
+  <p class="directory-intro">站内没找到时，可按用途到原站查。活动日期、票价、余票和报名资格以主办方当期页面为准。</p>
+  <div class="directory-grid">
+    <section class="directory-group"><h3>青科大校内</h3><ul>
+      <li><a href="https://jw.qust.edu.cn/tzgg.htm" target="_blank" rel="noopener noreferrer">教务处通知</a><span>校内推免、学籍、教学安排</span></li>
+      <li><a href="https://student.qust.edu.cn/tzgg.htm" target="_blank" rel="noopener noreferrer">学生工作部</a><span>奖助、学生通知和创新创业</span></li>
+      <li><a href="https://job.qust.edu.cn/qust/front/index" target="_blank" rel="noopener noreferrer">青科大就业服务平台</a><span>校招、宣讲和双选会</span></li>
+      <li><a href="https://ieco.qust.edu.cn/xscg/xmtz.htm" target="_blank" rel="noopener noreferrer">国际交流合作处</a><span>境外交换、访学和联合培养</span></li>
+      <li><a href="https://gmxq.qust.edu.cn/jycy.htm" target="_blank" rel="noopener noreferrer">高密校区就业创业</a><span>校区招聘和空中双选会</span></li>
+    </ul></section>
+    <section class="directory-group"><h3>升学、竞赛与求职</h3><ul>
+      <li><a href="https://yzs.qust.edu.cn/zxtz.htm" target="_blank" rel="noopener noreferrer">青科大研招网</a><span>本校接收推免和研究生招生</span></li>
+      <li><a href="https://yz.chsi.com.cn/tm/" target="_blank" rel="noopener noreferrer">研招网推免系统</a><span>全国招生单位政策和填报节点</span></li>
+      <li><a href="https://yz.ouc.edu.cn/tzgg/list.htm" target="_blank" rel="noopener noreferrer">中国海洋大学研招网</a><span>青岛地区外校推免和招生公告</span></li>
+      <li><a href="https://www.ncss.cn/" target="_blank" rel="noopener noreferrer">国家大学生就业服务平台</a><span>全国校招、实习和招聘活动</span></li>
+      <li><a href="https://gxjy.sdei.edu.cn/index.jsp" target="_blank" rel="noopener noreferrer">山东省大学生就业服务平台</a><span>省内校招与高校毕业生服务</span></li>
+      <li><a href="https://m.saikr.com/" target="_blank" rel="noopener noreferrer">赛氪</a><span>全国大学生竞赛，费用和校内认定逐项查看</span></li>
+    </ul></section>
+    <section class="directory-group"><h3>青岛活动与演出</h3><ul>
+      <li><a href="https://www.qingdao.gov.cn/zwgk/xxgk/xzsp/gkml/gwfg/202609/t20260909_10726233.shtml" target="_blank" rel="noopener noreferrer">青岛政务网 · 云游青岛指引</a><span>查文旅小程序、节庆和场馆服务入口</span></li>
+      <li><a href="https://qdlib.net/html/huodongyugao/" target="_blank" rel="noopener noreferrer">青岛市图书馆 · 活动预告</a><span>读书会、公益课和展览</span></li>
+      <li><a href="https://www.qingdaomuseum.cn/activity" target="_blank" rel="noopener noreferrer">青岛市博物馆 · 活动报名</a><span>社教活动和场馆最新开放公告</span></li>
+      <li><a href="https://qdsmsg.cn/" target="_blank" rel="noopener noreferrer">青岛市美术馆</a><span>展览和公共教育</span></li>
+      <li><a href="https://fun.dakabang.net/fun/fun/" target="_blank" rel="noopener noreferrer">FUN青岛</a><span>民间活动索引，场次和地点回主办方核对</span></li>
+      <li><a href="https://www.damai.cn/" target="_blank" rel="noopener noreferrer">大麦</a><span>在站内选青岛，查演唱会、舞台剧和体育观赛</span></li>
+      <li><a href="https://www.showstart.com/" target="_blank" rel="noopener noreferrer">秀动</a><span>青岛本地 Livehouse 等现场演出</span></li>
+    </ul></section>
+    <section class="directory-group"><h3>运动与学生优惠</h3><ul>
+      <li><a href="https://www.qingdao.gov.cn/zwgk/xxgk/tyj/gkml/gzxx/" target="_blank" rel="noopener noreferrer">青岛市体育局 · 工作动态</a><span>赛事、场馆开放与全民健身信息</span></li>
+      <li><a href="https://zuicool.com/events" target="_blank" rel="noopener noreferrer">最酷 · 路跑赛事</a><span>可筛青岛赛事，读该届规程和名额</span></li>
+      <li><a href="https://kyfw.12306.cn/mormhweb/zxdt/202508/t20250815_44642.html" target="_blank" rel="noopener noreferrer">铁路12306 · 学生票说明</a><span>核对优惠区间、席别和资质</span></li>
+      <li><a href="https://education.github.com/pack" target="_blank" rel="noopener noreferrer">GitHub Student Developer Pack</a><span>学生验证后查看软件和开发工具权益</span></li>
+      <li><a href="https://www.jetbrains.com/zh-cn/academy/student-pack/" target="_blank" rel="noopener noreferrer">JetBrains 学生授权</a><span>在读认证，核对学习用途条款</span></li>
+    </ul></section>
+    <section class="directory-group"><h3>志愿、国际与科研</h3><ul>
+      <li><a href="https://qdwmsj.qingdao.gov.cn/html/dongtaitongzhi/2026/1112/11844.html" target="_blank" rel="noopener noreferrer">志愿山东 · 青岛迁移指引</a><span>按指引进微信小程序查看当期项目</span></li>
+      <li><a href="https://www.unv.org/become-online-volunteer" target="_blank" rel="noopener noreferrer">联合国志愿人员组织</a><span>线上志愿任务，逐项看资格</span></li>
+      <li><a href="https://careers.cern/programmes/summer-studentship/" target="_blank" rel="noopener noreferrer">CERN 暑期科研</a><span>科研项目方向、学历与国籍条件</span></li>
+      <li><a href="https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters" target="_blank" rel="noopener noreferrer">Erasmus Mundus</a><span>联合硕士课程与奖学金</span></li>
+      <li><a href="https://euraxess.ec.europa.eu/jobs/search" target="_blank" rel="noopener noreferrer">EURAXESS</a><span>欧洲科研招聘与资助，适合逐项核对学历门槛</span></li>
+    </ul></section>
+  </div>
+</section>
+<footer><div class="wrap"><h2>关于这个站</h2><p>面向青岛科技大学学生，收录校内、青岛、山东、全国及国际公开机会。来源包括学校、政府、主办机构和平台官方页面；其他高校仅限本校的项目不作为可参与机会推荐。</p><p>每条信息均附原文与参与说明。<b>报名条件、费用和截止以原文为准</b>；“待核验”不代表正在报名。常设入口与本期项目分别标注，学院报送时间与个人申请时间区分展示。收藏仅保存在当前浏览器。</p><div class="src" id="footer-sources"></div><div class="footer-line"><span>机会雷达 · 青岛科技大学</span></div></div></footer>
+<dialog id="detail-dialog" aria-labelledby="detail-title"><div class="mbox"><button class="mclose" id="close-dialog" aria-label="关闭详情">×</button><div id="dialog-body"></div></div></dialog>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+</body></html>
