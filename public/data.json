@@ -97,7 +97,7 @@
         "实习就业"
       ],
       "verification": "needs-review",
-      "evidence": "自动抓取于 2026-12-09T10:16:55.958Z。摘要摘自官方正文，抽取结果尚需核验。",
+      "evidence": "自动抓取于 2026-12-12T10:59:48.532Z。摘要摘自官方正文，抽取结果尚需核验。",
       "statusHint": "needs-review"
     },
     {
@@ -686,7 +686,7 @@
       "publishedAt": "2026-11-09",
       "deadline": null,
       "eventDate": null,
-      "summary": "已发现官方入口，正文暂未解析；请打开原文核对参加条件和时间。",
+      "summary": "【尼山书院技艺课堂】古琴公益课2026年第5期招生啦 来源： 作者： 阅读： 次 日期：2026/11/10 寻一缕千年琴韵，守一室清雅安宁。承载中华文脉底蕴的古琴以悠远清音涵养心境，以婉转琴声消解市井喧嚣。11月14日，青岛市图书馆尼山书院2026年第5期古琴公益课将正式开课！本期课程由青岛市图书馆与崂山派古",
       "audience": "参加对象待核验；具体学院、年级和资格以原文为准",
       "studentEligible": null,
       "location": null,
@@ -694,7 +694,7 @@
         "讲座培训"
       ],
       "verification": "needs-review",
-      "evidence": "自动抓取于 2026-12-02T18:18:37.247Z。正文结构未识别。",
+      "evidence": "自动抓取于 2026-12-12T10:59:50.516Z。摘要摘自官方正文，抽取结果尚需核验。",
       "statusHint": "needs-review"
     },
     {
@@ -948,7 +948,7 @@
       "publishedAt": "2026-11-03",
       "deadline": null,
       "eventDate": null,
-      "summary": "已发现官方入口，正文暂未解析；请打开原文核对参加条件和时间。",
+      "summary": "速报名！明德学堂传统国学课本周继续开讲 来源： 作者： 阅读： 次 日期：2026/11/03 青岛市图书馆联合启文堂书画社推出的明德学堂传统国学课本周四（11月5日）将如期开讲，课程借鉴传统书院模式，融合国学研习、传统礼仪学习、书法体验、国乐欣赏等，以期达到内外兼修之效。 本期国学课程适配各年龄段读者，欢迎报",
       "audience": "参加对象待核验；具体学院、年级和资格以原文为准",
       "studentEligible": null,
       "location": null,
@@ -956,7 +956,7 @@
         "城市活动"
       ],
       "verification": "needs-review",
-      "evidence": "自动抓取于 2026-12-02T18:18:37.260Z。正文结构未识别。",
+      "evidence": "自动抓取于 2026-12-12T10:59:50.756Z。摘要摘自官方正文，抽取结果尚需核验。",
       "statusHint": "needs-review"
     },
     {
@@ -998,7 +998,7 @@
       "publishedAt": "2026-10-29",
       "deadline": null,
       "eventDate": null,
-      "summary": "已发现官方入口，正文暂未解析；请打开原文核对参加条件和时间。",
+      "summary": "速报名！明德学堂传统国学课本周继续开讲 来源： 作者： 阅读： 次 日期：2026/10/29 青岛市图书馆联合启文堂书画社推出的明德学堂传统国学课本周四（10月29日）将如期开讲，课程借鉴传统书院模式，融合国学研习、传统礼仪学习、书法体验、国乐欣赏等，以期达到内外兼修之效。 本期国学课程适配各年龄段读者，欢迎",
       "audience": "参加对象待核验；具体学院、年级和资格以原文为准",
       "studentEligible": null,
       "location": null,
@@ -1006,7 +1006,7 @@
         "城市活动"
       ],
       "verification": "needs-review",
-      "evidence": "自动抓取于 2026-12-02T18:18:37.276Z。正文结构未识别。",
+      "evidence": "自动抓取于 2026-12-12T10:59:50.990Z。摘要摘自官方正文，抽取结果尚需核验。",
       "statusHint": "needs-review"
     },
     {
@@ -1237,7 +1237,7 @@
         "实习就业"
       ],
       "verification": "needs-review",
-      "evidence": "自动抓取于 2026-12-09T10:16:55.986Z。摘要摘自官方正文，抽取结果尚需核验。",
+      "evidence": "自动抓取于 2026-12-12T10:59:49.205Z。摘要摘自官方正文，抽取结果尚需核验。",
       "statusHint": "archived"
     },
     {
@@ -2762,134 +2762,150 @@
       "verification": "needs-review",
       "evidence": "自动抓取于 2026-12-09T10:16:56.059Z。摘要摘自官方正文，抽取结果尚需核验。",
       "statusHint": "needs-review"
+    },
+    {
+      "id": "live-1e53zjy",
+      "title": "প্রায়শই জিজ্ঞাসা করা প্রশ্নাবলী সেভ করা পৃষ্ঠা গুছিয়ে রাখতে 'সংগ্রহ' ব্যবহার করুন আপনার পছন্দ অনুযায়ী কন্টেন্ট সেভ করুন ও সঠিক বিভাগে রাখুন।",
+      "category": "研学实践",
+      "region": "国际",
+      "scope": "不限校区",
+      "participation": "资格待确认",
+      "eligibility": "参加对象待核验；具体学院、年级和资格以原文为准",
+      "source": "Google · Summer of Code FAQ",
+      "sourceId": "gsoc",
+      "sourceUrl": "https://developers.google.com/open-source/gsoc/faq?hl=bn",
+      "publishedAt": null,
+      "deadline": null,
+      "eventDate": null,
+      "entryType": "portal",
+      "summary": "আপনার পছন্দের ভাষায় কন্টেন্ট অনুবাদ করতে Google তার AI প্রযুক্তি ব্যবহার করে। AI-এর মাধ্যমে করা অনুবাদে ভুল থাকতে পারে। হোম প্রোডাক্ট Open Source Programs O",
+      "audience": "参加对象待核验；具体学院、年级和资格以原文为准",
+      "studentEligible": null,
+      "location": null,
+      "tags": [
+        "研学实践"
+      ],
+      "verification": "needs-review",
+      "evidence": "自动抓取于 2026-12-12T10:59:49.005Z。摘要摘自官方正文，抽取结果尚需核验。请核验当期项目要求，统一报名截止未知。",
+      "statusHint": "needs-review"
     }
   ],
-  "updatedAt": "2026-12-09T10:17:05.298Z",
+  "updatedAt": "2026-12-12T10:59:57.242Z",
   "snapshotDate": "2026-11-30",
   "mode": "snapshot",
   "refresh": {
     "running": false,
-    "lastRun": "2026-12-09T10:17:05.298Z",
+    "lastRun": "2026-12-12T10:59:57.242Z",
     "results": [
       {
         "id": "student",
         "name": "学生工作部 · 通知公告",
         "url": "https://student.qust.edu.cn/tzgg.htm",
         "region": "校内",
-        "status": "ok",
-        "message": "已检索",
-        "count": 2,
-        "error": null,
-        "errors": [],
-        "checkedAt": "2026-12-09T10:16:54.636Z"
+        "status": "error",
+        "message": "检索失败，已保留已有数据",
+        "count": 0,
+        "error": "无法连接到该来源（域名不可用或网络受限）",
+        "checkedAt": "2026-12-12T10:59:40.905Z"
       },
       {
         "id": "innovation",
         "name": "创新创业学院 · 通知公告",
         "url": "https://student.qust.edu.cn/cxcy1/tzgg.htm",
         "region": "校内",
-        "status": "ok",
-        "message": "已检索",
-        "count": 3,
-        "error": null,
-        "errors": [],
-        "checkedAt": "2026-12-09T10:16:54.690Z"
+        "status": "error",
+        "message": "检索失败，已保留已有数据",
+        "count": 0,
+        "error": "无法连接到该来源（域名不可用或网络受限）",
+        "checkedAt": "2026-12-12T10:59:40.903Z"
       },
       {
         "id": "contests",
         "name": "创新创业学院 · 赛事活动",
         "url": "https://student.qust.edu.cn/cxcy1/sshd.htm",
         "region": "校内",
-        "status": "ok",
-        "message": "已检索",
-        "count": 3,
-        "error": null,
-        "errors": [],
-        "checkedAt": "2026-12-09T10:16:54.630Z"
+        "status": "error",
+        "message": "检索失败，已保留已有数据",
+        "count": 0,
+        "error": "无法连接到该来源（域名不可用或网络受限）",
+        "checkedAt": "2026-12-12T10:59:40.907Z"
       },
       {
         "id": "funding",
         "name": "学生资助中心 · 通知公告",
         "url": "https://student.qust.edu.cn/xszz1/tzgg.htm",
         "region": "校内",
-        "status": "ok",
-        "message": "已检索",
-        "count": 3,
-        "error": null,
-        "errors": [],
-        "checkedAt": "2026-12-09T10:16:54.692Z"
+        "status": "error",
+        "message": "检索失败，已保留已有数据",
+        "count": 0,
+        "error": "无法连接到该来源（域名不可用或网络受限）",
+        "checkedAt": "2026-12-12T10:59:41.160Z"
       },
       {
         "id": "honors",
         "name": "学生工作部 · 学生表彰奖励",
         "url": "https://student.qust.edu.cn/jygl1/xsbzjl.htm",
         "region": "校内",
-        "status": "ok",
-        "message": "已检索",
+        "status": "error",
+        "message": "检索失败，已保留已有数据",
         "count": 0,
-        "error": null,
-        "errors": [],
-        "checkedAt": "2026-12-09T10:16:54.650Z"
+        "error": "无法连接到该来源（域名不可用或网络受限）",
+        "checkedAt": "2026-12-12T10:59:41.161Z"
       },
       {
         "id": "academic",
         "name": "教务处 · 通知公告",
         "url": "https://jw.qust.edu.cn/tzgg.htm",
         "region": "校内",
-        "status": "ok",
-        "message": "已检索",
-        "count": 3,
-        "error": null,
-        "errors": [],
-        "checkedAt": "2026-12-09T10:16:54.750Z"
+        "status": "error",
+        "message": "检索失败，已保留已有数据",
+        "count": 0,
+        "error": "无法连接到该来源（域名不可用或网络受限）",
+        "checkedAt": "2026-12-12T10:59:41.762Z"
       },
       {
         "id": "graduate",
         "name": "研究生院 · 通知公告",
         "url": "https://grad.qust.edu.cn/tzgg.htm",
         "region": "校内",
-        "status": "ok",
-        "message": "已检索",
-        "count": 2,
-        "error": null,
-        "errors": [],
-        "checkedAt": "2026-12-09T10:16:54.744Z"
+        "status": "error",
+        "message": "检索失败，已保留已有数据",
+        "count": 0,
+        "error": "无法连接到该来源（域名不可用或网络受限）",
+        "checkedAt": "2026-12-12T10:59:41.979Z"
       },
       {
         "id": "exchange",
         "name": "国际交流合作处 · 项目通知",
         "url": "https://ieco.qust.edu.cn/xscg/xmtz.htm",
         "region": "国际",
-        "status": "ok",
-        "message": "已检索",
-        "count": 1,
-        "error": null,
-        "errors": [],
-        "checkedAt": "2026-12-09T10:16:54.737Z"
+        "status": "error",
+        "message": "检索失败，已保留已有数据",
+        "count": 0,
+        "error": "无法连接到该来源（域名不可用或网络受限）",
+        "checkedAt": "2026-12-12T10:59:42.348Z"
       },
       {
         "id": "international",
         "name": "国际交流合作处 · 通知公告",
         "url": "https://ieco.qust.edu.cn/tzgg.htm",
         "region": "国际",
-        "status": "ok",
-        "message": "已检索",
-        "count": 3,
-        "error": null,
-        "errors": [],
-        "checkedAt": "2026-12-09T10:16:54.789Z"
+        "status": "error",
+        "message": "检索失败，已保留已有数据",
+        "count": 0,
+        "error": "无法连接到该来源（域名不可用或网络受限）",
+        "checkedAt": "2026-12-12T10:59:42.350Z"
       },
       {
         "id": "youth",
         "name": "校团委 · 通知公告",
         "url": "https://gqt.qust.edu.cn/index/tzgg.htm",
         "region": "校内",
-        "status": "ok",
-        "message": "已检索",
-        "count": 2,
-        "error": null,
-        "errors": [],
-        "checkedAt": "2026-12-09T10:16:54.792Z"
+        "status": "error",
+        "message": "检索失败，已保留已有数据",
+        "count": 0,
+        "error": "无法连接到该来源（域名不可用或网络受限）",
+        "checkedAt": "2026-12-12T10:59:42.697Z"
       },
       {
         "id": "external-ncss",
@@ -2901,7 +2917,7 @@
         "count": 1,
         "error": null,
         "errors": [],
-        "checkedAt": "2026-12-09T10:16:54.979Z"
+        "checkedAt": "2026-12-12T10:59:46.299Z"
       },
       {
         "id": "external-xuezh",
@@ -2913,7 +2929,7 @@
         "count": 1,
         "error": null,
         "errors": [],
-        "checkedAt": "2026-12-09T10:16:55.132Z"
+        "checkedAt": "2026-12-12T10:59:46.121Z"
       },
       {
         "id": "external-qingdao-culture",
@@ -2924,7 +2940,7 @@
         "message": "检索失败，已保留已有数据",
         "count": 0,
         "error": "重定向目标不在官方白名单内",
-        "checkedAt": "2026-12-09T10:16:54.848Z"
+        "checkedAt": "2026-12-12T10:59:44.269Z"
       },
       {
         "id": "external-shandong-volunteer",
@@ -2936,18 +2952,19 @@
         "count": 1,
         "error": null,
         "errors": [],
-        "checkedAt": "2026-12-09T10:16:54.925Z"
+        "checkedAt": "2026-12-12T10:59:45.399Z"
       },
       {
         "id": "intl-unv",
         "name": "UNV 线上志愿官方入口",
         "url": "https://www.unv.org/become-online-volunteer",
         "region": "国际",
-        "status": "error",
-        "message": "检索失败，已保留已有数据",
-        "count": 0,
-        "error": "HTTP 403",
-        "checkedAt": "2026-12-09T10:16:55.099Z"
+        "status": "ok",
+        "message": "已检索",
+        "count": 1,
+        "error": null,
+        "errors": [],
+        "checkedAt": "2026-12-12T10:59:45.799Z"
       },
       {
         "id": "intl-cern",
@@ -2959,7 +2976,7 @@
         "count": 1,
         "error": null,
         "errors": [],
-        "checkedAt": "2026-12-09T10:16:56.284Z"
+        "checkedAt": "2026-12-12T10:59:46.931Z"
       },
       {
         "id": "intl-erasmus-mundus",
@@ -2971,7 +2988,7 @@
         "count": 1,
         "error": null,
         "errors": [],
-        "checkedAt": "2026-12-09T10:16:55.905Z"
+        "checkedAt": "2026-12-12T10:59:46.654Z"
       },
       {
         "id": "intl-drivendata",
@@ -2983,7 +3000,7 @@
         "count": 1,
         "error": null,
         "errors": [],
-        "checkedAt": "2026-12-09T10:16:57.417Z"
+        "checkedAt": "2026-12-12T10:59:47.173Z"
       },
       {
         "id": "qust-job",
@@ -2994,7 +3011,7 @@
         "message": "检索失败，已保留已有数据",
         "count": 0,
         "error": "无法连接到该来源（域名不可用或网络受限）",
-        "checkedAt": "2026-12-09T10:16:55.913Z"
+        "checkedAt": "2026-12-12T10:59:47.208Z"
       },
       {
         "id": "gaomi-employment",
@@ -3006,43 +3023,40 @@
         "count": 3,
         "error": null,
         "errors": [],
-        "checkedAt": "2026-12-09T10:16:55.987Z"
+        "checkedAt": "2026-12-12T10:59:49.206Z"
       },
       {
         "id": "qust-yzs",
         "name": "青科大研招网 · 最新通知",
         "url": "https://yzs.qust.edu.cn/zxtz.htm",
         "region": "校内",
-        "status": "ok",
-        "message": "已检索",
-        "count": 3,
-        "error": null,
-        "errors": [],
-        "checkedAt": "2026-12-09T10:16:56.082Z"
+        "status": "error",
+        "message": "检索失败，已保留已有数据",
+        "count": 0,
+        "error": "无法连接到该来源（域名不可用或网络受限）",
+        "checkedAt": "2026-12-12T10:59:48.009Z"
       },
       {
         "id": "qust-cl",
         "name": "材料学院 · 通知公告",
         "url": "https://cl.qust.edu.cn/index/tzgg.htm",
         "region": "校内",
-        "status": "ok",
-        "message": "已检索",
-        "count": 3,
-        "error": null,
-        "errors": [],
-        "checkedAt": "2026-12-09T10:16:56.165Z"
+        "status": "error",
+        "message": "检索失败，已保留已有数据",
+        "count": 0,
+        "error": "无法连接到该来源（域名不可用或网络受限）",
+        "checkedAt": "2026-12-12T10:59:47.900Z"
       },
       {
         "id": "qust-ha",
         "name": "环安学院 · 通知公告",
         "url": "https://ha.qust.edu.cn/index/tzgg.htm",
         "region": "校内",
-        "status": "ok",
-        "message": "已检索",
+        "status": "error",
+        "message": "检索失败，已保留已有数据",
         "count": 0,
-        "error": null,
-        "errors": [],
-        "checkedAt": "2026-12-09T10:16:56.187Z"
+        "error": "无法连接到该来源（域名不可用或网络受限）",
+        "checkedAt": "2026-12-12T10:59:48.461Z"
       },
       {
         "id": "qingdao-employment",
@@ -3053,7 +3067,7 @@
         "message": "检索失败，已保留已有数据",
         "count": 0,
         "error": "重定向目标不在官方白名单内",
-        "checkedAt": "2026-12-09T10:16:56.211Z"
+        "checkedAt": "2026-12-12T10:59:48.236Z"
       },
       {
         "id": "shandong-university-jobs",
@@ -3064,41 +3078,42 @@
         "message": "检索失败，已保留已有数据",
         "count": 0,
         "error": "请求超时未响应，已跳过该页面",
-        "checkedAt": "2026-12-09T10:17:05.217Z"
+        "checkedAt": "2026-12-12T10:59:57.238Z"
       },
       {
         "id": "gsoc",
         "name": "Google · Summer of Code FAQ",
         "url": "https://developers.google.com/open-source/gsoc/faq",
         "region": "国际",
-        "status": "error",
-        "message": "检索失败，已保留已有数据",
-        "count": 0,
-        "error": "请求超时未响应，已跳过该页面",
-        "checkedAt": "2026-12-09T10:17:05.294Z"
+        "status": "ok",
+        "message": "已检索",
+        "count": 1,
+        "error": null,
+        "errors": [],
+        "checkedAt": "2026-12-12T10:59:49.007Z"
       },
       {
         "id": "city-museum",
         "name": "青岛市博物馆 · 展览与活动",
         "url": "https://www.qingdaomuseum.cn/",
         "region": "青岛",
-        "status": "ok",
-        "message": "已检索",
-        "count": 1,
-        "error": null,
-        "errors": [],
-        "checkedAt": "2026-12-09T10:16:58.297Z"
+        "status": "error",
+        "message": "检索失败，已保留已有数据",
+        "count": 0,
+        "error": "无法连接到该来源（域名不可用或网络受限）",
+        "checkedAt": "2026-12-12T10:59:49.865Z"
       },
       {
         "id": "city-library",
         "name": "青岛市图书馆 · 活动预告",
         "url": "https://qdlib.net/html/huodongyugao/",
         "region": "青岛",
-        "status": "error",
-        "message": "检索失败，已保留已有数据",
-        "count": 0,
-        "error": "HTTP 403",
-        "checkedAt": "2026-12-09T10:16:58.331Z"
+        "status": "ok",
+        "message": "已检索",
+        "count": 3,
+        "error": null,
+        "errors": [],
+        "checkedAt": "2026-12-12T10:59:50.992Z"
       },
       {
         "id": "city-shinan-culture",
@@ -3109,10 +3124,10 @@
         "message": "检索失败，已保留已有数据",
         "count": 0,
         "error": "栏目未识别到官方详情链接，已保留已有数据",
-        "checkedAt": "2026-12-09T10:16:58.392Z"
+        "checkedAt": "2026-12-12T10:59:51.111Z"
       }
     ],
-    "discovered": 7,
+    "discovered": 1,
     "region": "全部",
     "selected": 29
   }
