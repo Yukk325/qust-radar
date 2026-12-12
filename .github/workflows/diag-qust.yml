@@ -1,0 +1,41 @@
+name: diag-qust
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: DNS
+        run: |
+          for h in student.qust.edu.cn jw.qust.edu.cn gmxq.qust.edu.cn www.qust.edu.cn; do
+            echo "== $h"
+            getent ahosts "$h" || echo "getent failed"
+            nslookup "$h" 2>&1 | tail -8 || true
+          done
+
+      - name: Curl IPv4 / IPv6 / HTTP1 / insecure
+        run: |
+          for u in https://student.qust.edu.cn/tzgg.htm https://jw.qust.edu.cn/tzgg.htm https://gmxq.qust.edu.cn/jycy.htm https://www.qust.edu.cn/; do
+            echo "===== $u"
+            curl -4 -sS -o /dev/null -w 'v4 http=%{http_code} ip=%{remote_ip} time=%{time_total} err=%{errormsg}\n' --max-time 15 "$u" || echo "v4 FAILED exit=$?"
+            curl -6 -sS -o /dev/null -w 'v6 http=%{http_code} ip=%{remote_ip}\n' --max-time 10 "$u" || echo "v6 FAILED exit=$?"
+            curl -4 --http1.1 -sS -o /dev/null -w 'http1.1 http=%{http_code} ip=%{remote_ip}\n' --max-time 15 "$u" || echo "http1.1 FAILED exit=$?"
+            curl -4 -k -sS -o /dev/null -w 'insecure http=%{http_code} ip=%{remote_ip}\n' --max-time 15 "$u" || echo "insecure FAILED exit=$?"
+          done
+
+      - name: Verbose one host
+        run: |
+          curl -4 -v --max-time 20 -o /dev/null https://student.qust.edu.cn/tzgg.htm 2>&1 | head -60 || true
+
+      - name: Node fetch
+        run: |
+          node -e "
+          const urls=['https://student.qust.edu.cn/tzgg.htm','https://jw.qust.edu.cn/tzgg.htm','https://gmxq.qust.edu.cn/jycy.htm'];
+          (async()=>{for(const u of urls){try{const r=await fetch(u,{signal:AbortSignal.timeout(15000),headers:{'User-Agent':'QUST-Opportunity-Radar/1.0 (public notices; bounded requests)'}});console.log(u,'status',r.status);}catch(e){console.log(u,'ERR',e.message,e.cause?.code,e.cause?.message)}}})();
+          "
