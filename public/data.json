@@ -1,6 +1,31 @@
 {
   "opportunities": [
     {
+      "id": "live-1e94swk",
+      "title": "关于开展学生宿舍安全秩序卫生大检查的通知",
+      "category": "通知公告",
+      "region": "校内",
+      "scope": "全校",
+      "participation": "资格待确认",
+      "eligibility": "针对冬季消防安全风险增多、传染病易发等情况，为进一步增强学生安全防范意识，消除宿舍安全隐患，营造“平安、健康、文明、和谐”的公寓环境，更好满足学生学习和成长发展需求，共建共治共享“科大美寓 温馨家园”，学校决定在全校范围内开展学生宿舍安全秩序卫生大检查；具体学院、年级和资格以原文为准",
+      "source": "学生工作部 · 通知公告",
+      "sourceId": "student",
+      "sourceUrl": "https://student.qust.edu.cn/info/1040/14203.htm",
+      "publishedAt": "2026-12-17",
+      "deadline": "2026-12-24",
+      "eventDate": null,
+      "summary": "各学院、校区： 元旦及寒假临近，期末考试将至。针对冬季消防安全风险增多、传染病易发等情况，为进一步增强学生安全防范意识，消除宿舍安全隐患，营造“平安、健康、文明、和谐”的公寓环境，更好满足学生学习和成长发展需求，共建共治共享“科大美寓 温馨家园”，学校决定在全校范围内开展学生宿舍安全秩序卫生大检查。现将有关事项",
+      "audience": "针对冬季消防安全风险增多、传染病易发等情况，为进一步增强学生安全防范意识，消除宿舍安全隐患，营造“平安、健康、文明、和谐”的公寓环境，更好满足学生学习和成长发展需求，共建共治共享“科大美寓 温馨家园”，学校决定在全校范围内开展学生宿舍安全秩序卫生大检查；具体学院、年级和资格以原文为准",
+      "studentEligible": true,
+      "location": null,
+      "tags": [
+        "通知公告"
+      ],
+      "verification": "needs-review",
+      "evidence": "自动抓取于 2026-12-17T06:05:55.472Z。摘要摘自官方正文，抽取结果尚需核验。",
+      "statusHint": "open"
+    },
+    {
       "id": "live-y1sa57",
       "title": "关于开展2027年“暖冬有爱·共助花开”寒假家访活动的通知",
       "category": "通知公告",
@@ -22,7 +47,7 @@
         "通知公告"
       ],
       "verification": "needs-review",
-      "evidence": "自动抓取于 2026-12-16T21:13:28.462Z。摘要摘自官方正文，抽取结果尚需核验。",
+      "evidence": "自动抓取于 2026-12-17T06:05:56.430Z。摘要摘自官方正文，抽取结果尚需核验。",
       "statusHint": "needs-review"
     },
     {
@@ -48,7 +73,7 @@
         "研究生"
       ],
       "verification": "needs-review",
-      "evidence": "自动抓取于 2026-12-16T21:13:36.064Z。摘要摘自官方正文，抽取结果尚需核验。",
+      "evidence": "自动抓取于 2026-12-17T06:06:07.009Z。摘要摘自官方正文，抽取结果尚需核验。",
       "statusHint": "needs-review"
     },
     {
@@ -73,7 +98,7 @@
         "通知公告"
       ],
       "verification": "needs-review",
-      "evidence": "自动抓取于 2026-12-16T21:13:33.281Z。摘要摘自官方正文，抽取结果尚需核验。",
+      "evidence": "自动抓取于 2026-12-17T06:06:02.291Z。摘要摘自官方正文，抽取结果尚需核验。",
       "statusHint": "needs-review"
     },
     {
@@ -98,7 +123,7 @@
         "展览演出"
       ],
       "verification": "needs-review",
-      "evidence": "自动抓取于 2026-12-16T21:13:49.042Z。摘要摘自官方正文，抽取结果尚需核验。",
+      "evidence": "自动抓取于 2026-12-17T06:06:19.389Z。摘要摘自官方正文，抽取结果尚需核验。",
       "statusHint": "needs-review"
     },
     {
@@ -123,7 +148,7 @@
         "交流交换"
       ],
       "verification": "needs-review",
-      "evidence": "自动抓取于 2026-12-16T21:13:36.328Z。摘要摘自官方正文，抽取结果尚需核验。",
+      "evidence": "自动抓取于 2026-12-17T06:06:07.333Z。摘要摘自官方正文，抽取结果尚需核验。",
       "statusHint": "needs-review"
     },
     {
@@ -148,7 +173,7 @@
         "通知公告"
       ],
       "verification": "needs-review",
-      "evidence": "自动抓取于 2026-12-16T21:13:33.544Z。摘要摘自官方正文，抽取结果尚需核验。",
+      "evidence": "自动抓取于 2026-12-17T06:06:02.583Z。摘要摘自官方正文，抽取结果尚需核验。",
       "statusHint": "needs-review"
     },
     {
@@ -174,7 +199,7 @@
         "研究生"
       ],
       "verification": "needs-review",
-      "evidence": "自动抓取于 2026-12-16T21:13:44.461Z。摘要摘自官方正文，抽取结果尚需核验。",
+      "evidence": "自动抓取于 2026-12-17T06:06:14.256Z。摘要摘自官方正文，抽取结果尚需核验。",
       "statusHint": "needs-review"
     },
     {
@@ -199,7 +224,7 @@
         "交流交换"
       ],
       "verification": "needs-review",
-      "evidence": "自动抓取于 2026-12-16T21:13:36.615Z。摘要摘自官方正文，抽取结果尚需核验。",
+      "evidence": "自动抓取于 2026-12-17T06:06:07.614Z。摘要摘自官方正文，抽取结果尚需核验。",
       "statusHint": "needs-review"
     },
     {
@@ -224,7 +249,7 @@
         "实习就业"
       ],
       "verification": "needs-review",
-      "evidence": "自动抓取于 2026-12-16T21:13:43.416Z。摘要摘自官方正文，抽取结果尚需核验。",
+      "evidence": "自动抓取于 2026-12-17T06:06:16.448Z。摘要摘自官方正文，抽取结果尚需核验。",
       "statusHint": "needs-review"
     },
     {
@@ -274,7 +299,7 @@
         "竞赛比赛"
       ],
       "verification": "needs-review",
-      "evidence": "自动抓取于 2026-12-16T21:13:28.762Z。摘要摘自官方正文，抽取结果尚需核验。",
+      "evidence": "自动抓取于 2026-12-17T06:05:57.184Z。摘要摘自官方正文，抽取结果尚需核验。",
       "statusHint": "needs-review"
     },
     {
@@ -324,7 +349,7 @@
         "通知公告"
       ],
       "verification": "needs-review",
-      "evidence": "自动抓取于 2026-12-16T21:13:50.463Z。摘要摘自官方正文，抽取结果尚需核验。",
+      "evidence": "自动抓取于 2026-12-17T06:06:14.768Z。摘要摘自官方正文，抽取结果尚需核验。",
       "statusHint": "needs-review"
     },
     {
@@ -424,7 +449,7 @@
         "通知公告"
       ],
       "verification": "needs-review",
-      "evidence": "自动抓取于 2026-12-16T21:13:39.503Z。摘要摘自官方正文，抽取结果尚需核验。",
+      "evidence": "自动抓取于 2026-12-17T06:06:06.187Z。摘要摘自官方正文，抽取结果尚需核验。",
       "statusHint": "needs-review"
     },
     {
@@ -821,7 +846,7 @@
         "讲座培训"
       ],
       "verification": "needs-review",
-      "evidence": "自动抓取于 2026-12-16T21:13:50.091Z。摘要摘自官方正文，抽取结果尚需核验。",
+      "evidence": "自动抓取于 2026-12-17T06:06:18.742Z。摘要摘自官方正文，抽取结果尚需核验。",
       "statusHint": "needs-review"
     },
     {
@@ -846,7 +871,7 @@
         "通知公告"
       ],
       "verification": "needs-review",
-      "evidence": "自动抓取于 2026-12-16T21:13:50.722Z。摘要摘自官方正文，抽取结果尚需核验。",
+      "evidence": "自动抓取于 2026-12-17T06:06:15.057Z。摘要摘自官方正文，抽取结果尚需核验。",
       "statusHint": "needs-review"
     },
     {
@@ -1083,7 +1108,7 @@
         "城市活动"
       ],
       "verification": "needs-review",
-      "evidence": "自动抓取于 2026-12-16T21:13:50.342Z。摘要摘自官方正文，抽取结果尚需核验。",
+      "evidence": "自动抓取于 2026-12-17T06:06:18.964Z。摘要摘自官方正文，抽取结果尚需核验。",
       "statusHint": "needs-review"
     },
     {
@@ -1133,7 +1158,7 @@
         "城市活动"
       ],
       "verification": "needs-review",
-      "evidence": "自动抓取于 2026-12-16T21:13:50.593Z。摘要摘自官方正文，抽取结果尚需核验。",
+      "evidence": "自动抓取于 2026-12-17T06:06:19.171Z。摘要摘自官方正文，抽取结果尚需核验。",
       "statusHint": "needs-review"
     },
     {
@@ -1210,7 +1235,7 @@
         "奖学金评优"
       ],
       "verification": "needs-review",
-      "evidence": "自动抓取于 2026-12-16T21:13:30.691Z。摘要摘自官方正文，抽取结果尚需核验。",
+      "evidence": "自动抓取于 2026-12-17T06:05:58.181Z。摘要摘自官方正文，抽取结果尚需核验。",
       "statusHint": "archived"
     },
     {
@@ -1235,7 +1260,7 @@
         "竞赛比赛"
       ],
       "verification": "needs-review",
-      "evidence": "自动抓取于 2026-12-16T21:13:29.274Z。摘要摘自官方正文，抽取结果尚需核验。",
+      "evidence": "自动抓取于 2026-12-17T06:05:57.748Z。摘要摘自官方正文，抽取结果尚需核验。",
       "statusHint": "needs-review"
     },
     {
@@ -1286,7 +1311,7 @@
         "竞赛比赛"
       ],
       "verification": "needs-review",
-      "evidence": "自动抓取于 2026-12-16T21:13:51.003Z。摘要摘自官方正文，抽取结果尚需核验。",
+      "evidence": "自动抓取于 2026-12-17T06:06:15.383Z。摘要摘自官方正文，抽取结果尚需核验。",
       "statusHint": "archived"
     },
     {
@@ -1339,7 +1364,7 @@
         "研究生"
       ],
       "verification": "needs-review",
-      "evidence": "自动抓取于 2026-12-16T21:13:44.931Z。摘要摘自官方正文，抽取结果尚需核验。",
+      "evidence": "自动抓取于 2026-12-17T06:06:14.790Z。摘要摘自官方正文，抽取结果尚需核验。",
       "statusHint": "needs-review"
     },
     {
@@ -1364,7 +1389,7 @@
         "展览演出"
       ],
       "verification": "needs-review",
-      "evidence": "自动抓取于 2026-12-16T21:13:53.854Z。摘要摘自官方正文，抽取结果尚需核验。",
+      "evidence": "自动抓取于 2026-12-17T06:06:21.536Z。摘要摘自官方正文，抽取结果尚需核验。",
       "statusHint": "needs-review"
     },
     {
@@ -1389,7 +1414,7 @@
         "实习就业"
       ],
       "verification": "needs-review",
-      "evidence": "自动抓取于 2026-12-16T21:13:43.985Z。摘要摘自官方正文，抽取结果尚需核验。",
+      "evidence": "自动抓取于 2026-12-17T06:06:17.041Z。摘要摘自官方正文，抽取结果尚需核验。",
       "statusHint": "archived"
     },
     {
@@ -1442,7 +1467,7 @@
         "研究生"
       ],
       "verification": "needs-review",
-      "evidence": "自动抓取于 2026-12-16T21:13:31.394Z。摘要摘自官方正文，抽取结果尚需核验。",
+      "evidence": "自动抓取于 2026-12-17T06:05:59.724Z。摘要摘自官方正文，抽取结果尚需核验。",
       "statusHint": "needs-review"
     },
     {
@@ -1467,7 +1492,7 @@
         "展览演出"
       ],
       "verification": "needs-review",
-      "evidence": "自动抓取于 2026-12-16T21:13:54.862Z。摘要摘自官方正文，抽取结果尚需核验。",
+      "evidence": "自动抓取于 2026-12-17T06:06:22.362Z。摘要摘自官方正文，抽取结果尚需核验。",
       "statusHint": "needs-review"
     },
     {
@@ -1492,7 +1517,7 @@
         "展览演出"
       ],
       "verification": "needs-review",
-      "evidence": "自动抓取于 2026-12-16T21:13:54.356Z。摘要摘自官方正文，抽取结果尚需核验。",
+      "evidence": "自动抓取于 2026-12-17T06:06:21.948Z。摘要摘自官方正文，抽取结果尚需核验。",
       "statusHint": "needs-review"
     },
     {
@@ -2962,7 +2987,7 @@
         "研究生"
       ],
       "verification": "needs-review",
-      "evidence": "自动抓取于 2026-12-16T21:13:45.210Z。摘要摘自官方正文，抽取结果尚需核验。",
+      "evidence": "自动抓取于 2026-12-17T06:06:15.066Z。摘要摘自官方正文，抽取结果尚需核验。",
       "statusHint": "needs-review"
     },
     {
@@ -3198,14 +3223,66 @@
       "verification": "needs-review",
       "evidence": "自动抓取于 2026-12-16T08:42:31.072Z。摘要摘自官方正文，抽取结果尚需核验。请核验当期项目要求，统一报名截止未知。",
       "statusHint": "needs-review"
+    },
+    {
+      "id": "live-1ly5f6c",
+      "title": "Sık Sorulan Sorular Koleksiyonlar ile düzeninizi koruyun İçeriği tercihlerinize göre kaydedin ve kategorilere ayırın.",
+      "category": "研学实践",
+      "region": "国际",
+      "scope": "不限校区",
+      "participation": "资格待确认",
+      "eligibility": "参加对象待核验；具体学院、年级和资格以原文为准",
+      "source": "Google · Summer of Code FAQ",
+      "sourceId": "gsoc",
+      "sourceUrl": "https://developers.google.com/open-source/gsoc/faq?hl=tr",
+      "publishedAt": null,
+      "deadline": null,
+      "eventDate": null,
+      "entryType": "portal",
+      "summary": "Google, içerikleri tercih ettiğiniz dile çevirmek için yapay zeka teknolojisini kullanır. Yapay zeka çevirilerinde hata olabilir. Ana Sayfa Ürünler Open Sou",
+      "audience": "参加对象待核验；具体学院、年级和资格以原文为准",
+      "studentEligible": null,
+      "location": null,
+      "tags": [
+        "研学实践"
+      ],
+      "verification": "needs-review",
+      "evidence": "自动抓取于 2026-12-17T06:06:14.552Z。摘要摘自官方正文，抽取结果尚需核验。请核验当期项目要求，统一报名截止未知。",
+      "statusHint": "needs-review"
+    },
+    {
+      "id": "live-1bwreib",
+      "title": "Pertanyaan Umum (FAQ) Tetap teratur dengan koleksi Simpan dan kategorikan konten berdasarkan preferensi Anda.",
+      "category": "研学实践",
+      "region": "国际",
+      "scope": "不限校区",
+      "participation": "资格待确认",
+      "eligibility": "参加对象待核验；具体学院、年级和资格以原文为准",
+      "source": "Google · Summer of Code FAQ",
+      "sourceId": "gsoc",
+      "sourceUrl": "https://developers.google.com/open-source/gsoc/faq?hl=id",
+      "publishedAt": null,
+      "deadline": null,
+      "eventDate": null,
+      "entryType": "portal",
+      "summary": "Google menggunakan teknologi AI untuk menerjemahkan konten ke dalam bahasa pilihan Anda. Terjemahan AI mungkin mengandung kesalahan. Beranda Produk Open Sou",
+      "audience": "参加对象待核验；具体学院、年级和资格以原文为准",
+      "studentEligible": null,
+      "location": null,
+      "tags": [
+        "研学实践"
+      ],
+      "verification": "needs-review",
+      "evidence": "自动抓取于 2026-12-17T06:06:10.846Z。摘要摘自官方正文，抽取结果尚需核验。请核验当期项目要求，统一报名截止未知。",
+      "statusHint": "needs-review"
     }
   ],
-  "updatedAt": "2026-12-16T21:13:55.868Z",
+  "updatedAt": "2026-12-17T06:06:24.391Z",
   "snapshotDate": "2026-11-30",
   "mode": "snapshot",
   "refresh": {
     "running": false,
-    "lastRun": "2026-12-16T21:13:55.868Z",
+    "lastRun": "2026-12-17T06:06:24.391Z",
     "results": [
       {
         "id": "student",
@@ -3217,7 +3294,7 @@
         "count": 3,
         "error": null,
         "errors": [],
-        "checkedAt": "2026-12-16T21:13:29.847Z"
+        "checkedAt": "2026-12-17T06:05:57.003Z"
       },
       {
         "id": "innovation",
@@ -3229,7 +3306,7 @@
         "count": 3,
         "error": null,
         "errors": [],
-        "checkedAt": "2026-12-16T21:13:31.395Z"
+        "checkedAt": "2026-12-17T06:05:59.726Z"
       },
       {
         "id": "contests",
@@ -3241,7 +3318,7 @@
         "count": 3,
         "error": null,
         "errors": [],
-        "checkedAt": "2026-12-16T21:13:33.422Z"
+        "checkedAt": "2026-12-17T06:05:57.381Z"
       },
       {
         "id": "funding",
@@ -3253,7 +3330,7 @@
         "count": 3,
         "error": null,
         "errors": [],
-        "checkedAt": "2026-12-16T21:13:30.956Z"
+        "checkedAt": "2026-12-17T06:05:58.507Z"
       },
       {
         "id": "honors",
@@ -3265,7 +3342,7 @@
         "count": 0,
         "error": null,
         "errors": [],
-        "checkedAt": "2026-12-16T21:13:31.221Z"
+        "checkedAt": "2026-12-17T06:05:57.664Z"
       },
       {
         "id": "academic",
@@ -3274,10 +3351,10 @@
         "region": "校内",
         "status": "ok",
         "message": "已检索",
-        "count": 3,
+        "count": 2,
         "error": null,
         "errors": [],
-        "checkedAt": "2026-12-16T21:13:33.809Z"
+        "checkedAt": "2026-12-17T06:06:02.585Z"
       },
       {
         "id": "graduate",
@@ -3289,7 +3366,7 @@
         "count": 2,
         "error": null,
         "errors": [],
-        "checkedAt": "2026-12-16T21:13:35.816Z"
+        "checkedAt": "2026-12-17T06:06:04.088Z"
       },
       {
         "id": "exchange",
@@ -3301,7 +3378,7 @@
         "count": 1,
         "error": null,
         "errors": [],
-        "checkedAt": "2026-12-16T21:13:36.224Z"
+        "checkedAt": "2026-12-17T06:06:03.475Z"
       },
       {
         "id": "international",
@@ -3313,7 +3390,7 @@
         "count": 3,
         "error": null,
         "errors": [],
-        "checkedAt": "2026-12-16T21:13:36.615Z"
+        "checkedAt": "2026-12-17T06:06:07.615Z"
       },
       {
         "id": "youth",
@@ -3325,7 +3402,7 @@
         "count": 1,
         "error": null,
         "errors": [],
-        "checkedAt": "2026-12-16T21:13:39.503Z"
+        "checkedAt": "2026-12-17T06:06:06.188Z"
       },
       {
         "id": "external-ncss",
@@ -3337,7 +3414,7 @@
         "count": 1,
         "error": null,
         "errors": [],
-        "checkedAt": "2026-12-16T21:13:37.861Z"
+        "checkedAt": "2026-12-17T06:06:05.716Z"
       },
       {
         "id": "external-xuezh",
@@ -3349,7 +3426,7 @@
         "count": 1,
         "error": null,
         "errors": [],
-        "checkedAt": "2026-12-16T21:13:39.499Z"
+        "checkedAt": "2026-12-17T06:06:08.483Z"
       },
       {
         "id": "external-qingdao-culture",
@@ -3366,11 +3443,12 @@
         "name": "志愿山东平台迁移官方公告",
         "url": "https://qdwmsj.qingdao.gov.cn/html/dongtaitongzhi/2026/1112/11844.html",
         "region": "山东",
-        "status": "error",
-        "message": "检索失败，已保留已有数据",
-        "count": 0,
-        "error": "请求超时未响应，已跳过该页面",
-        "checkedAt": "2026-12-16T21:13:46.862Z"
+        "status": "ok",
+        "message": "已检索",
+        "count": 1,
+        "error": null,
+        "errors": [],
+        "checkedAt": "2026-12-17T06:06:06.951Z"
       },
       {
         "id": "intl-unv",
@@ -3382,7 +3460,7 @@
         "count": 1,
         "error": null,
         "errors": [],
-        "checkedAt": "2026-12-16T21:13:39.817Z"
+        "checkedAt": "2026-12-17T06:06:07.577Z"
       },
       {
         "id": "intl-cern",
@@ -3394,7 +3472,7 @@
         "count": 1,
         "error": null,
         "errors": [],
-        "checkedAt": "2026-12-16T21:13:40.109Z"
+        "checkedAt": "2026-12-17T06:06:08.641Z"
       },
       {
         "id": "intl-erasmus-mundus",
@@ -3406,7 +3484,7 @@
         "count": 1,
         "error": null,
         "errors": [],
-        "checkedAt": "2026-12-16T21:13:40.087Z"
+        "checkedAt": "2026-12-17T06:06:08.166Z"
       },
       {
         "id": "intl-drivendata",
@@ -3418,7 +3496,7 @@
         "count": 1,
         "error": null,
         "errors": [],
-        "checkedAt": "2026-12-16T21:13:41.889Z"
+        "checkedAt": "2026-12-17T06:06:08.865Z"
       },
       {
         "id": "qust-job",
@@ -3429,7 +3507,7 @@
         "message": "检索失败，已保留已有数据",
         "count": 0,
         "error": "中继读取失败（HTTP 502）",
-        "checkedAt": "2026-12-16T21:13:40.610Z"
+        "checkedAt": "2026-12-17T06:06:09.182Z"
       },
       {
         "id": "gaomi-employment",
@@ -3441,7 +3519,7 @@
         "count": 3,
         "error": null,
         "errors": [],
-        "checkedAt": "2026-12-16T21:13:43.986Z"
+        "checkedAt": "2026-12-17T06:06:17.042Z"
       },
       {
         "id": "qust-yzs",
@@ -3453,7 +3531,7 @@
         "count": 3,
         "error": null,
         "errors": [],
-        "checkedAt": "2026-12-16T21:13:45.211Z"
+        "checkedAt": "2026-12-17T06:06:15.067Z"
       },
       {
         "id": "qust-cl",
@@ -3465,7 +3543,7 @@
         "count": 3,
         "error": null,
         "errors": [],
-        "checkedAt": "2026-12-16T21:13:51.004Z"
+        "checkedAt": "2026-12-17T06:06:15.384Z"
       },
       {
         "id": "qust-ha",
@@ -3477,7 +3555,7 @@
         "count": 0,
         "error": null,
         "errors": [],
-        "checkedAt": "2026-12-16T21:13:47.128Z"
+        "checkedAt": "2026-12-17T06:06:16.903Z"
       },
       {
         "id": "qingdao-employment",
@@ -3498,7 +3576,7 @@
         "message": "检索失败，已保留已有数据",
         "count": 0,
         "error": "请求超时未响应，已跳过该页面",
-        "checkedAt": "2026-12-16T21:13:55.863Z"
+        "checkedAt": "2026-12-17T06:06:24.385Z"
       },
       {
         "id": "gsoc",
@@ -3510,7 +3588,7 @@
         "count": 1,
         "error": null,
         "errors": [],
-        "checkedAt": "2026-12-16T21:13:47.412Z"
+        "checkedAt": "2026-12-17T06:06:17.630Z"
       },
       {
         "id": "city-museum",
@@ -3522,7 +3600,7 @@
         "count": 1,
         "error": null,
         "errors": [],
-        "checkedAt": "2026-12-16T21:13:49.048Z"
+        "checkedAt": "2026-12-17T06:06:19.395Z"
       },
       {
         "id": "city-library",
@@ -3534,7 +3612,7 @@
         "count": 3,
         "error": null,
         "errors": [],
-        "checkedAt": "2026-12-16T21:13:50.595Z"
+        "checkedAt": "2026-12-17T06:06:19.173Z"
       },
       {
         "id": "city-shinan-culture",
@@ -3546,10 +3624,10 @@
         "count": 3,
         "error": null,
         "errors": [],
-        "checkedAt": "2026-12-16T21:13:54.864Z"
+        "checkedAt": "2026-12-17T06:06:22.365Z"
       }
     ],
-    "discovered": 6,
+    "discovered": 7,
     "region": "全部",
     "selected": 27
   }
