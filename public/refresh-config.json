@@ -1,4 +1,18 @@
 {
   "version": 1,
-  "configured": false
+  "configured": true,
+  "repo": "Yukk325/qust-radar",
+  "workflow": "pages.yml",
+  "ref": "main",
+  "kdf": {
+    "algo": "PBKDF2",
+    "hash": "SHA-256",
+    "iterations": 600000,
+    "salt": "uhUXkJJzIU1I9L1xbLgDJQ=="
+  },
+  "cipher": {
+    "algo": "AES-GCM",
+    "iv": "7JL6N9/nEvfNDUZZ",
+    "data": "B7vzBQuLIHqTlFtkrec/Tham1qvPiTUM4HeF70qj7r85xjRn2cKB0DmaZQGchy1OM4qcC/75OZuh+Q034rvAdqVMMRKzovzLsIQjXh91bVL1lq0SNmxHJU+GDyyroENCGVMCGBpfPrgw7Yaa1w=="
+  }
 }
