@@ -21,6 +21,8 @@ test('pages build emits a static bundle with relative paths and the static flag'
   assert.doesNotMatch(app, /\.mjs['"]/);
   const logic = await readFile(page('logic.js'), 'utf8');
   assert.doesNotMatch(logic, /\.mjs['"]/);
+  const css = await readFile(page('style.css'), 'utf8');
+  assert.doesNotMatch(css, /#filterbar\{[^}]*position:sticky/);
   const auth = await readFile(page('refresh-auth.js'), 'utf8');
   assert.doesNotMatch(auth, /\.mjs['"]/);
   const client = await readFile(page('refresh-client.js'), 'utf8');
