@@ -1,11 +1,14 @@
 import {CATEGORIES,COLORS,chinaToday,statusOf,filterItems,isStanding,safeUrl,regionOf,participationOf} from './logic.mjs';
 import {categoryOf,LIFE_CATEGORIES,matchesCategory} from './topics.mjs';
 import {mountTuiming} from './tuiming.mjs';
+import {decryptToken} from './refresh-auth.mjs';
+import {triggerRefresh} from './refresh-client.mjs';
 const $=id=>document.getElementById(id);
 // Set by scripts/build-pages.mjs when the site is hosted as a static GitHub Pages snapshot.
 const STATIC=window.__RADAR_STATIC__===true;
 const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let data={opportunities:[]},sources=[],category='全部',favoritesOnly=false,polling=false,toastTimer;
+let refreshConfig=null,refreshConfigLoaded=false,refreshBusy=false;
 let view='current',interest='';
 const viewDescriptions={
   current:'优先看日期已核验的报名、活动和开放项目。',
@@ -162,15 +165,99 @@ $('close-dialog').onclick=()=>$('detail-dialog').close();$('detail-dialog').addE
 function staticRefreshHint(){
   showDialog(`<span class="type">提示</span><h2 id="detail-title">检索更新需要本地运行</h2><p class="msum">当前是云端静态快照，数据由 GitHub Actions 定时自动更新。若要在本机立即抓取：</p><ol class="static-steps"><li>安装 Node.js 20 或更高版本；</li><li>解压项目并双击“启动网站.cmd”；</li><li>浏览器打开 http://127.0.0.1:4173 后点击“检索更新”。</li></ol><p class="evidence">云端抓取受网络环境限制，本地更新的成功率更高。</p>`,'#3a6ea5');
 }
+const refreshDialog=$('refresh-dialog');
+const sleepCloud=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+async function loadRefreshConfig(){
+  if(refreshConfigLoaded)return refreshConfig;
+  try{
+    const response=await fetch('./refresh-config.json',{cache:'no-store',signal:AbortSignal.timeout(10000)});
+    if(response.ok){
+      const config=await response.json();
+      if(config?.configured===true&&config.repo&&config.workflow&&config.kdf&&config.cipher)refreshConfig=config;
+      refreshConfigLoaded=true;
+    }else if(response.status===404){
+      refreshConfigLoaded=true;
+    }
+  }catch{}
+  if(STATIC&&refreshConfig)$('refresh-btn').title='输入刷新口令后可在云端立即刷新';
+  return refreshConfig;
+}
+function openRefreshDialog(){
+  const status=$('refresh-status');
+  status.textContent='';status.classList.remove('error');
+  $('refresh-passphrase').value='';$('refresh-submit').disabled=false;
+  if(refreshDialog.open)refreshDialog.close();
+  refreshDialog.showModal();
+  setTimeout(()=>$('refresh-passphrase').focus(),0);
+}
+$('refresh-close').onclick=()=>{if(!refreshBusy)refreshDialog.close();};
+refreshDialog.addEventListener('click',event=>{if(event.target===refreshDialog&&!refreshBusy)refreshDialog.close();});
+async function waitForCloudData(){
+  const previous=data.refresh?.lastRun||'';
+  for(let attempt=0;attempt<20;attempt++){
+    const next=await request('./data.json?ts='+Date.now());
+    if(next.refresh?.lastRun&&next.refresh.lastRun!==previous){
+      data=next;data.mode='snapshot';
+      try{sources=(await request('./sources.json?ts='+Date.now())).sources||[];}catch{}
+      render();
+      const results=data.refresh.results||[];
+      const count=status=>results.filter(row=>row.status===status).length;
+      notice(`云端刷新完成：成功 ${count('ok')} 个来源 · 部分 ${count('partial')} 个 · 失败 ${count('error')} 个 · 新增 ${data.refresh.discovered||0} 条待核验线索。`,count('ok')+count('partial')===0);
+      return;
+    }
+    await sleepCloud(3000);
+  }
+  try{
+    data=await request('./data.json?ts='+Date.now());data.mode='snapshot';
+    try{sources=(await request('./sources.json?ts='+Date.now())).sources||[];}catch{}
+    render();
+  }catch{}
+  notice('云端刷新已结束，但页面数据尚未更新；请稍后刷新页面查看。');
+}
+$('refresh-form').addEventListener('submit',async event=>{
+  event.preventDefault();
+  if(refreshBusy)return;
+  const passphrase=$('refresh-passphrase').value;
+  const status=$('refresh-status');
+  if(!passphrase){status.textContent='请输入刷新口令';return;}
+  refreshBusy=true;$('refresh-submit').disabled=true;setBusy(true);
+  status.classList.remove('error');status.textContent='正在验证口令…';
+  let token=null;
+  try{
+    token=await decryptToken(refreshConfig,passphrase);
+  }catch(error){
+    status.classList.add('error');status.textContent=error.message;
+    refreshBusy=false;$('refresh-submit').disabled=false;setBusy(false);
+    return;
+  }
+  $('refresh-passphrase').value='';
+  refreshDialog.close();
+  notice('口令正确，正在触发云端刷新…');
+  try{
+    await triggerRefresh(refreshConfig,token,{onStatus:run=>{
+      if(!run)notice('已触发云端刷新，正在等待 GitHub Actions 启动…');
+      else if(run.status==='completed')notice('云端刷新已完成，正在更新页面数据…');
+      else notice(`云端刷新进行中：${run.status==='in_progress'?'正在抓取来源':'排队中'}，请稍候…`);
+    }});
+    await waitForCloudData();
+  }catch(error){
+    notice('云端刷新失败：'+error.message,true);
+  }finally{
+    token=null;refreshBusy=false;$('refresh-submit').disabled=false;setBusy(false);
+  }
+});
 $('refresh-btn').onclick=async()=>{
-  if(STATIC){staticRefreshHint();return;}
+  if(STATIC){
+    await loadRefreshConfig();
+    if(refreshConfig){openRefreshDialog();return;}
+    staticRefreshHint();return;
+  }
   setBusy(true);const region=$('region').value;try{await request('/api/refresh'+(region!=='全部地区'?'?region='+encodeURIComponent(region):''),{method:'POST'});poll();}catch(e){const offline=/Failed to fetch|Load failed|NetworkError|network error/i.test(e.message);notice('无法开始检索：'+e.message+(offline?'。请确认本地服务仍在运行（启动网站.cmd），已有快照仍可使用。':''),true);setBusy(false);}};
 if(STATIC){$('refresh-btn').title='需要本地 Node 服务才能检索更新';}
 if(STATIC){
-  try{data=await request('./data.json');data.mode='snapshot';try{sources=(await request('./sources.json')).sources||[];}catch{}render();}
+  try{data=await request('./data.json');data.mode='snapshot';try{sources=(await request('./sources.json')).sources||[];}catch{}render();await loadRefreshConfig();}
   catch{$('result-count').textContent='暂时无法读取数据';notice('数据文件未能读取。请确认静态站点已完整部署。',true);$('empty').hidden=false;}
 }else{
   try{data=await request('/api/opportunities');try{sources=(await request('/api/sources')).sources;}catch{}render();if(data.refresh?.running)poll();}
   catch{try{data=await request('/data.json');data.mode='snapshot';try{sources=(await request('/sources.json')).sources||[];}catch{}render();notice('当前显示收录快照。运行配套服务后可检索更新。');}catch{$('result-count').textContent='暂时无法读取数据';notice('数据文件未能读取。请解压完整项目并运行“启动网站.cmd”。',true);$('empty').hidden=false;}}
 }
-

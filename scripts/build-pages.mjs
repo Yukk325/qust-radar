@@ -8,7 +8,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const out = resolve(root, 'dist/pages');
 const read = p => readFile(resolve(root, p), 'utf8');
 
-const modules = ['app', 'logic', 'topics', 'tuiming', 'trusted-hosts'];
+const modules = ['app', 'logic', 'topics', 'tuiming', 'trusted-hosts', 'refresh-auth', 'refresh-client'];
 
 const data = JSON.parse(await read('public/data.json'));
 const sources = JSON.parse(await read('public/sources.json')).sources;
@@ -28,6 +28,11 @@ await mkdir(out, { recursive: true });
 for (const file of ['style.css', 'favicon.svg', 'tuiming.json']) {
   await copyFile(resolve(root, 'public', file), resolve(out, file));
 }
+await copyFile(resolve(root, 'public', 'refresh-config.json'), resolve(out, 'refresh-config.json'));
+
+let setup = await read('public/refresh-setup.html');
+setup = setup.replace(/(\bfrom\s+['"]\.\/[A-Za-z0-9_-]+)\.mjs(['"])/g, '$1.js$2');
+await writeFile(resolve(out, 'refresh-setup.html'), setup, 'utf8');
 
 for (const name of modules) {
   const code = (await read(`public/${name}.mjs`))

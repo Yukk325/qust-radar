@@ -93,3 +93,8 @@
 
 .static-steps{margin:8px 0 0 1.15em;padding:0;font-size:14px;line-height:1.9}
 .static-steps li{margin:2px 0}
+#refresh-form{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0 4px}
+#refresh-form input{flex:1;min-width:170px;padding:10px 12px;border:1.5px solid var(--ink);border-radius:9px;background:#fff;font-size:14px}
+#refresh-form .btn{white-space:nowrap}
+#refresh-status{min-height:1.3em}
+#refresh-status.error{color:#9f3828}

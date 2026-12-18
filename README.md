@@ -64,7 +64,8 @@
 之后：
 
 - 本地随时双击 `刷新并发布.cmd`（需 Node 20+ 和已配置的 git）即可抓取、提交并 push；云端会在下次运行时合并最新数据；
-- 静态版没有 `/api`，右上角“检索更新”会弹出提示，说明需要本地运行 Node 服务；本地版行为不变；
+- 静态版没有 `/api`；配置了云端刷新密文后，右上角“检索更新”会要求输入刷新口令，口令正确时通过 GitHub API 触发 Actions，完成后自动更新页面；未配置时仍提示需要本地运行 Node 服务；本地版行为不变；
+- 云端口令刷新（加密 Token + 口令）的设置见 [云端刷新说明](docs/cloud-refresh.md)；密文放在 `public/refresh-config.json`，口令不入库，任何知道口令的人都能触发一次全局刷新；
 - `scripts/refresh.mjs` 本地与云端共用；`scripts/build-pages.mjs` 生成 `dist/pages/`（`.mjs` 转 `.js`、相对路径、静态标记、来源面板上次结果）；
 - `scripts/merge-refresh.mjs` 把多个 runner 的结果按来源合并：某个来源在哪份里成功就用哪份，全部失败则保留上一轮；
 - `data/cache.json` 仍是本机缓存（已被 `.gitignore` 忽略），云端只用提交后的 `public/data.json` 作为上一轮状态；

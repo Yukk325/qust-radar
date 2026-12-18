@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f4efe4">
+  <title>云端刷新设置 · 机会雷达</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./style.css">
+  <style>
+    .setup-card {background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:22px 24px;margin:22px 0}
+    .setup-card label {display:block;font-size:14px;font-weight:700;margin:16px 0 6px}
+    .setup-card input, .setup-card textarea {width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:9px;background:#fff;font-size:14px;line-height:1.6}
+    .setup-card input:focus, .setup-card textarea:focus {border-color:var(--accent);outline:none}
+    .setup-card textarea {font-family:ui-monospace,SFMono-Regular,Consolas,monospace;resize:vertical}
+    .setup-actions {display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:18px}
+    .setup-note {font-size:13px;color:var(--sub);line-height:1.8}
+    .setup-warn {border:1px solid #e6c1b5;background:#fff0ea;color:#9f3828;border-radius:8px;padding:12px 14px;font-size:14px;margin:16px 0}
+    .setup-status {font-size:14px;margin:14px 0 0;min-height:1.5em}
+    .setup-status.error {color:#9f3828}
+    .setup-steps {font-size:14px;line-height:1.9;padding-left:1.25em}
+    .setup-steps li {margin:4px 0}
+  </style>
+</head>
+<body>
+<main class="wrap" style="max-width:840px;padding-top:34px;padding-bottom:60px">
+  <p><a href="./" style="color:var(--green)">← 返回机会雷达</a></p>
+  <h1 style="font-size:28px;margin-top:18px">云端刷新设置</h1>
+  <p class="setup-note">这个页面只在你自己的浏览器里把一个 <b>GitHub Token</b> 用口令加密成密文。Token 和口令都不会发送到任何服务器；生成结果中只有密文，可以公开。</p>
+
+  <div class="setup-warn">
+    <b>不要发送 PAT 或口令</b>：只需要复制生成的 JSON。口令请自己保管；忘记口令只能重新生成密文。
+  </div>
+
+  <section class="setup-card">
+    <h2 style="font-size:20px;margin:0 0 8px">操作步骤</h2>
+    <ol class="setup-steps">
+      <li>打开 <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">GitHub → 新建 fine-grained token</a>，只选择 <code>Yukk325/qust-radar</code> 仓库。</li>
+      <li>权限只勾选 <b>Actions: Read and write</b>（Metadata read 默认保留）；有效期建议 30–90 天。</li>
+      <li>把 Token 和自设的<b>强口令</b>填在下面，生成 JSON。</li>
+      <li>把生成的 JSON 完整复制发给管理员（或放进站点的 <code>refresh-config.json</code>）。</li>
+    </ol>
+    <p class="setup-note">密文可公开，口令是唯一的秘密。口令至少 16 个字符，建议用 4–6 个随机词；不要用常用密码。任何拿到口令和密文的人都能触发刷新。</p>
+
+    <form id="setup-form" autocomplete="off">
+      <label for="pat">GitHub fine-grained PAT</label>
+      <input type="password" id="pat" placeholder="github_pat_..." spellcheck="false" autocomplete="off">
+      <label for="pass">刷新口令（至少 16 个字符）</label>
+      <input type="password" id="pass" placeholder="建议 4–6 个随机词" autocomplete="new-password">
+      <label for="pass2">再输入一次口令</label>
+      <input type="password" id="pass2" placeholder="确认口令" autocomplete="new-password">
+      <div class="setup-actions">
+        <button type="submit" class="btn solid" id="generate">生成刷新密文</button>
+        <span class="setup-note">本机计算，耗时约 0.5–2 秒</span>
+      </div>
+    </form>
+    <p class="setup-status" id="status" role="status" aria-live="polite"></p>
+
+    <label for="output" style="margin-top:18px">配置 JSON（可公开；不要发送 PAT 或口令）</label>
+    <textarea id="output" rows="12" readonly placeholder="生成后会显示在这里"></textarea>
+    <div class="setup-actions">
+      <button type="button" class="btn" id="copy">复制 JSON</button>
+    </div>
+  </section>
+
+  <p class="setup-note">生成后，把 JSON 写入站点的 <code>public/refresh-config.json</code> 并重新构建部署，刷新按钮就会显示“输入口令刷新”。普通访客没有口令；任何知道口令的人都能触发动作，刷新会更新全站共享数据。</p>
+</main>
+
+<script type="module">
+  import { encryptToken, decryptToken } from './refresh-auth.mjs';
+  const $ = id => document.getElementById(id);
+  const setStatus = (text, error = false) => {
+    const el = $('status');
+    el.textContent = text;
+    el.classList.toggle('error', error);
+  };
+
+  $('setup-form').addEventListener('submit', async event => {
+    event.preventDefault();
+    const token = $('pat').value.trim();
+    const pass = $('pass').value;
+    const pass2 = $('pass2').value;
+    if (!token) return setStatus('请填写 GitHub PAT', true);
+    if (pass.length < 16) return setStatus('口令至少需要 16 个字符', true);
+    if (pass !== pass2) return setStatus('两次输入的口令不一致', true);
+    if (!globalThis.crypto?.subtle) return setStatus('当前浏览器不支持 Web Crypto，请通过 HTTPS 在线页面打开', true);
+    $('generate').disabled = true;
+    setStatus('正在加密…');
+    try {
+      const config = await encryptToken(token, pass, { iterations: 600000 });
+      const verified = await decryptToken(config, pass);
+      if (verified !== token) throw new Error('加密校验失败，请重试');
+      $('output').value = JSON.stringify(config, null, 2);
+      $('pat').value = '';
+      $('pass').value = '';
+      $('pass2').value = '';
+      setStatus('已生成并校验。请复制下方 JSON；Token 和口令输入已清空。');
+    } catch (error) {
+      setStatus('生成失败：' + error.message, true);
+    } finally {
+      $('generate').disabled = false;
+    }
+  });
+
+  $('copy').addEventListener('click', async () => {
+    const text = $('output').value;
+    if (!text) return setStatus('还没有可复制的 JSON', true);
+    try {
+      await navigator.clipboard.writeText(text);
+      setStatus('已复制 JSON');
+    } catch {
+      $('output').select();
+      setStatus('浏览器未允许自动复制，已选中文本，请按 Ctrl+C');
+    }
+  });
+</script>
+</body>
+</html>
