@@ -48,7 +48,7 @@
 
 `server.mjs` 为本地服务，`lib/` 为共享抓取及API，`public/` 为前端，`worker/` 为线上入口，`data/sources.json` 为固定来源配置。扩展来源必须同时修改 `public/trusted-hosts.mjs` 的共享精确白名单，不能通过前端提交任意URL抓取。升级时会合并新快照与旧本地缓存，新核验记录优先，本地新增记录保留。
 
-`启动网站.cmd` 仅启动本地服务器，不安装依赖，不修改系统设置。
+`启动网站.cmd` 启动本地服务器并自动打开浏览器，不安装依赖，不修改系统设置。
 
 ## GitHub Pages 自动更新（可选）
 
@@ -63,11 +63,11 @@
 
 之后：
 
-- 本地随时双击 `刷新并发布.cmd`（需 Node 20+ 和已配置的 git）即可抓取、提交并 push；云端会在下次运行时合并最新数据；
+- 分发版只保留 `启动网站.cmd`；如需在本地维护仓库，可在 git 克隆中运行 `node scripts/refresh.mjs`，再提交/推送 `public/data.json`；云端会在下次运行时合并最新数据；
 - 静态版没有 `/api`；配置了云端刷新密文后，右上角“检索更新”会要求输入刷新口令，口令正确时通过 GitHub API 触发 Actions，完成后自动更新页面；未配置时仍提示需要本地运行 Node 服务；本地版行为不变；
 - 云端口令刷新（加密 Token + 口令）的设置见 [云端刷新说明](docs/cloud-refresh.md)；密文放在 `public/refresh-config.json`，口令不入库，任何知道口令的人都能触发一次全局刷新；
 - `scripts/refresh.mjs` 本地与云端共用；`scripts/build-pages.mjs` 生成 `dist/pages/`（`.mjs` 转 `.js`、相对路径、静态标记、来源面板上次结果）；
 - `scripts/merge-refresh.mjs` 把多个 runner 的结果按来源合并：某个来源在哪份里成功就用哪份，全部失败则保留上一轮；
 - `data/cache.json` 仍是本机缓存（已被 `.gitignore` 忽略），云端只用提交后的 `public/data.json` 作为上一轮状态；
-- GitHub Actions 使用海外网络，部分国内来源（例如多数 `qust.edu.cn` 子站、青岛市博物馆）可能连接失败；失败会保留已有数据并在“信息来源”面板显示，国内内容可用本地 `刷新并发布.cmd` 补抓后 push；
+- GitHub Actions 使用海外网络，部分国内来源（例如多数 `qust.edu.cn` 子站、青岛市博物馆）可能连接失败；失败会保留已有数据并在“信息来源”面板显示，国内内容可在 git 克隆中运行 `node scripts/refresh.mjs` 后提交/推送 `public/data.json`；
 - 国内来源被运行器网络拦截时，可部署免费的 Cloudflare Worker 中继：把 `cloudflare/relay.mjs` 部署为 Worker，在仓库 Secrets 配置 `RELAY_URL` 和 `RELAY_TOKEN`，详见 [Cloudflare 中继说明](docs/cloudflare-relay.md)。
